@@ -1,0 +1,21 @@
+{
+  "collected_utc": "2026-12-31T12:46:58Z",
+  "history_pages_requested": 200,
+  "match_pages_limit": 500,
+  "match_count": 500,
+  "new_player_samples": 3985,
+  "player_samples": 3985,
+  "duel_outcomes": 61974,
+  "duel_wins": 30987,
+  "collection_status": "updated",
+  "duel_losses": 30987,
+  "parser_diagnostics": {
+    "history_pages_requested": 200,
+    "history_player_refs_found": 4000,
+    "unique_match_ids_found": 500,
+    "match_details_requested": 500,
+    "match_details_failed": 0,
+    "history_pages_failed": 0,
+    "player_samples_parsed": 3985
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "user_supplied_archive": "dota2-customs-ancient-arena.zip",
+  "source_build": "1a5b3bb",
+  "repository": "https://github.com/kq7v/dota2-customs",
+  "branch": "ancient-arena",
+  "branch_index_workshop_id": "3777806045",
+  "official_season_4_workshop_id": "3256445451",
+  "official_season_4_last_visible_workshop_update": "2026-12-09",
+  "same_build_verified": false,
+  "warning": "Local parsed data must not be presented as confirmed current live Season 4 data until source builds are compared."
+}

@@ -1,0 +1,1093 @@
+{
+  "requested": 1274,
+  "available": 1057,
+  "abilities_requested": 738,
+  "items_requested": 536,
+  "missing": [
+    {
+      "key": "ability_damage_through_debuff_immune",
+      "texture": "ability_damage_through_debuff_immune",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_templar_assassin_third_eye",
+      "texture": "ability_templar_assassin_third_eye",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_dummy",
+      "texture": "ability_dummy",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_bounty_hunter_big_game_hunter",
+      "texture": "ability_bounty_hunter_big_game_hunter",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_brewmaster_belligerent",
+      "texture": "ability_brewmaster_belligerent",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_special_empty",
+      "texture": "ability_special_empty",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_snapfire_ricochet",
+      "texture": "ability_snapfire_ricochet",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "axe_coat_of_blood",
+      "texture": "axe_coat_of_blood",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ability_lina_slow_burn",
+      "texture": "new/laguna",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "bloodstone_2_aoe_donor",
+      "texture": "bloodstone_2_aoe_donor",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "beastmaster_rugged",
+      "texture": "beastmaster_rugged",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "drow_ranger_vantage_point",
+      "texture": "drow_ranger_vantage_point",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "creature_ogreseal_flop",
+      "texture": "ogreseal_flop",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "elder_titan_momentum",
+      "texture": "elder_titan_momentum",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "enchantress_rabblerouser",
+      "texture": "enchantress_rabblerouser",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "frostbitten_icicle",
+      "texture": "frostbitten_icicle",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "ember_spirit_immolation",
+      "texture": "ember_spirit_immolation",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "gold_roshan_clap",
+      "texture": "creeps/gold_roshan_clap",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_aghanims_shard",
+      "texture": "item_aghanims_shard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ballista",
+      "texture": "item_ballista",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "gold_roshan_spell",
+      "texture": "creeps/gold_roshan_spell",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ceremonial_robe",
+      "texture": "item_ceremonial_robe",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_aeon_disk",
+      "texture": "item_aeon_disk",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_apex_custom",
+      "texture": "item_apex_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_black_grimoire",
+      "texture": "item_black_grimoire",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_crippling_crossbow",
+      "texture": "item_crippling_crossbow",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "gold_roshan_bash",
+      "texture": "creeps/gold_roshan_bash",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dagon_2",
+      "texture": "item_dagon_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "high_five_custom",
+      "texture": "high_five_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dagon_4",
+      "texture": "item_dagon_4",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_desolator_2_custom",
+      "texture": "item_desolator_2_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_enhancement_greedy",
+      "texture": "item_enhancement_greedy",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dagon_3",
+      "texture": "item_dagon_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_enhancement_mystical",
+      "texture": "item_enhancement_mystical",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dagon",
+      "texture": "item_dagon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_enhancement_feverish",
+      "texture": "item_enhancement_feverish",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_demonicon",
+      "texture": "item_demonicon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_bloodthorn",
+      "texture": "item_bloodthorn",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_fallen_sky",
+      "texture": "item_fallen_sky",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_force_boots_custom",
+      "texture": "item_force_boots_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dagon_5",
+      "texture": "item_dagon_5",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_force_field",
+      "texture": "item_force_field",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ghost",
+      "texture": "item_ghost",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gunpowder_gauntlets",
+      "texture": "item_gunpowder_gauntlets",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gossamer_cape",
+      "texture": "item_gossamer_cape",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gale_guard",
+      "texture": "item_gale_guard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_giants_ring_custom",
+      "texture": "item_giants_ring_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_fusion_rune_custom",
+      "texture": "item_fusion_rune_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_helm_of_the_overlord",
+      "texture": "item_helm_of_the_overlord",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_hand_of_midas",
+      "texture": "item_hand_of_midas",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_heavens_halberd",
+      "texture": "item_heavens_halberd",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_helm_of_the_dominator",
+      "texture": "item_helm_of_the_dominator",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_essence_ring",
+      "texture": "item_essence_ring",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_hydras_breath",
+      "texture": "item_hydras_breath",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_maelstrom",
+      "texture": "item_maelstrom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_minotaur_horn",
+      "texture": "item_minotaur_horn",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_iron_talon",
+      "texture": "item_iron_talon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_magnifying_monocle",
+      "texture": "item_magnifying_monocle",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_manta",
+      "texture": "item_manta",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_misericorde",
+      "texture": "item_misericorde",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_necronomicon",
+      "texture": "item_necronomicon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_necronomicon_2",
+      "texture": "item_necronomicon_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_horizon",
+      "texture": "item_horizon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_mind_breaker",
+      "texture": "item_mind_breaker",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_mirror_shield",
+      "texture": "item_mirror_shield",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ninja_gear",
+      "texture": "item_ninja_gear",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_mana_draught",
+      "texture": "item_mana_draught",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_necronomicon_3",
+      "texture": "item_necronomicon_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_nemesis_curse",
+      "texture": "item_nemesis_curse",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_panic_button",
+      "texture": "item_panic_button",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_panic_button_custom",
+      "texture": "item_panic_button_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_pirate_hat_custom",
+      "texture": "item_pirate_hat_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ninja_gear_custom",
+      "texture": "item_ninja_gear_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_occult_bracelet",
+      "texture": "item_occult_bracelet",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ogre_seal_totem",
+      "texture": "item_ogre_seal_totem",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_orb_of_destruction",
+      "texture": "item_orb_of_destruction",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_pirate_hat",
+      "texture": "item_pirate_hat",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_aeon_disk",
+      "texture": "item_recipe_aeon_disk",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_dagon",
+      "texture": "item_recipe_dagon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_pyrrhic_cloak",
+      "texture": "item_pyrrhic_cloak",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_pogo_stick",
+      "texture": "item_pogo_stick",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_hand_of_midas",
+      "texture": "item_recipe_hand_of_midas",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_dagon_3",
+      "texture": "item_recipe_dagon_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_dagon_2",
+      "texture": "item_recipe_dagon_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_dagon_5",
+      "texture": "item_recipe_dagon_5",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_rapier",
+      "texture": "item_rapier",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_necronomicon_2",
+      "texture": "item_recipe_necronomicon_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_necronomicon",
+      "texture": "item_recipe_necronomicon",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_polliwog_charm",
+      "texture": "item_polliwog_charm",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_dagon_4",
+      "texture": "item_recipe_dagon_4",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_rapier",
+      "texture": "item_recipe_rapier",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_necronomicon_3",
+      "texture": "item_recipe_necronomicon_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_recipe_refresher",
+      "texture": "item_recipe_refresher",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_refresher",
+      "texture": "item_refresher",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_smoke_of_deceit",
+      "texture": "item_smoke_of_deceit",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_sheepstick",
+      "texture": "item_sheepstick",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_travel_boots",
+      "texture": "item_travel_boots",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_rippers_lash",
+      "texture": "item_rippers_lash",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_spark_of_courage",
+      "texture": "item_spark_of_courage",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_tango",
+      "texture": "item_tango",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_tpscroll",
+      "texture": "item_tpscroll",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_searing_signet",
+      "texture": "item_searing_signet",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_travel_boots_2",
+      "texture": "item_travel_boots_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_serrated_shiv",
+      "texture": "item_serrated_shiv",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_trident",
+      "texture": "item_trident",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_spider_legs",
+      "texture": "item_spider_legs",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "jakiro_double_trouble",
+      "texture": "jakiro_double_trouble",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ward_observer",
+      "texture": "item_ward_observer",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_unwavering_condition",
+      "texture": "item_unwavering_condition",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_whisper_of_the_dread",
+      "texture": "item_whisper_of_the_dread",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_unrelenting_eye",
+      "texture": "item_unrelenting_eye",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_trusty_shovel",
+      "texture": "item_trusty_shovel",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "leshrac_defilement",
+      "texture": "leshrac_defilement",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_unstable_wand",
+      "texture": "item_unstable_wand",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "lone_druid_gift_bearer",
+      "texture": "lone_druid_gift_bearer",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "lycan_apex_predator",
+      "texture": "lycan_apex_predator",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "morphling_flow",
+      "texture": "morphling_flow",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "nyx_assassin_innate_mana_burn",
+      "texture": "nyx_assassin_innate_mana_burn",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "oracle_clairvoyant_cure",
+      "texture": "oracle_clairvoyant_cure",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "oracle_clairvoyant_curse",
+      "texture": "oracle_clairvoyant_curse",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "nian_apocalypse",
+      "texture": "creeps/nian_apocalypse",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "phantom_assassin_stifling_dagger_nb2017",
+      "texture": "phantom_assassin_stifling_dagger_nb2017",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "nian_bash",
+      "texture": "creeps/nian_bash",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "primal_beast_petrification",
+      "texture": "primal_beast_petrification",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "nian_rush",
+      "texture": "creeps/nian_rush",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "primal_beast_colossal",
+      "texture": "primal_beast_colossal",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "rattletrap_armor_power",
+      "texture": "rattletrap_armor_power",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "primal_beast_innate",
+      "texture": "primal_beast_petrification",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "roshan_phys_immune",
+      "texture": "roshan_phys_immune",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "rubick_might_and_magus",
+      "texture": "rubick_might_and_magus",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "shivas_guard_2_aoe_donor",
+      "texture": "shivas_guard_2_aoe_donor",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "skywrath_mage_ruin_and_restoration",
+      "texture": "skywrath_mage_ruin_and_restoration",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "snapfire_buckshot",
+      "texture": "snapfire_buckshot",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "sled_penguin_passive",
+      "texture": "sled_penguin_passive",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "siltbreaker_model",
+      "texture": "siltbreaker_model",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "slardar_seaborn_sentinel",
+      "texture": "slardar_seaborn_sentinel",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "slark_barracuda",
+      "texture": "slark_barracuda",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "techies_spoons_stash_custom",
+      "texture": "techies_spoons_stash_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "tinker_eureka",
+      "texture": "tinker_eureka",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "venomancer_sepsis",
+      "texture": "venomancer_sepsis",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "warlock_black_grimoire",
+      "texture": "warlock_black_grimoire",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "spider_explode_lua",
+      "texture": "creeps/spider_explode_lua",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "void_spirit_symmetry",
+      "texture": "void_spirit_symmetry",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "status_resistance_custom_warpine",
+      "texture": "creeps/status_resistance_custom_warpine",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_bag_of_gold",
+      "texture": "bag_of_gold",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_berserkers_hood",
+      "texture": "berserkers_hood",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_bfury_2",
+      "texture": "bfury_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_bloodstone_2",
+      "texture": "bloodstone_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "zuus_thundergods_vengeance_custom",
+      "texture": "zuus_thundergods_vengeance",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_bfury_3",
+      "texture": "bfury_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_butterfly_2",
+      "texture": "butterfly_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_book_of_agility_custom",
+      "texture": "book_of_agility",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_book_of_strength_custom",
+      "texture": "book_of_strength",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_book_of_intelligence_custom",
+      "texture": "book_of_intelligence",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_double_damage",
+      "texture": "custom_rune_double_damage",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_arcane",
+      "texture": "custom_rune_arcane",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_haste",
+      "texture": "custom_rune_haste",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_illusion",
+      "texture": "custom_rune_illusion",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_invisibility",
+      "texture": "custom_rune_invisibility",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_regeneration",
+      "texture": "custom_rune_regeneration",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_custom_rune_shield",
+      "texture": "custom_rune_shield",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_dark_moon_shard",
+      "texture": "dark_moon_shard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_claszian_timepiece",
+      "texture": "claszian_timepiece",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_essence_of_speed",
+      "texture": "essence_of_speed",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_ghost",
+      "texture": "extra_creature_ghost",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_centaur_khan",
+      "texture": "extra_creature_centaur_khan",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_big_thunder_lizard",
+      "texture": "extra_creature_big_thunder_lizard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_explode_spider",
+      "texture": "extra_creature_explode_spider",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_gnoll_assassin",
+      "texture": "extra_creature_gnoll_assassin",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_granite_golem",
+      "texture": "extra_creature_granite_golem",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_elf_wolf",
+      "texture": "extra_creature_elf_wolf",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_rock_golem",
+      "texture": "extra_creature_rock_golem",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_dark_troll_warlord",
+      "texture": "extra_creature_dark_troll_warlord",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_kobold",
+      "texture": "extra_creature_kobold",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_ogreseal",
+      "texture": "extra_creature_ogreseal",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_roshling_big",
+      "texture": "extra_creature_roshling_big",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_satyr_trickster",
+      "texture": "extra_creature_satyr_trickster",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_prowler_shaman",
+      "texture": "extra_creature_prowler_shaman",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_siltbreaker",
+      "texture": "extra_creature_siltbreaker",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_spider_range",
+      "texture": "extra_creature_spider_range",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_timber_spider",
+      "texture": "extra_creature_timber_spider",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gem_shard",
+      "texture": "gem_shard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gleipnir_magic_custom",
+      "texture": "gleipnir_magic_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_extra_creature_warpine",
+      "texture": "extra_creature_warpine",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_halberd_aoe",
+      "texture": "halberd_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_kaya_3_lua",
+      "texture": "kaya_3_lua",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_kaya_2_lua",
+      "texture": "kaya_2_lua",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_magilys_custom",
+      "texture": "magilys_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_gem_shard_2",
+      "texture": "gem_shard",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_hellmask",
+      "texture": "hellmask",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_manta_style_2",
+      "texture": "manta_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_kryptonyte_custom",
+      "texture": "kryptonyte_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_hex_aoe",
+      "texture": "hex_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_nothl_sigil",
+      "texture": "nothl_sigil",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_monkey_crest",
+      "texture": "monkey_crest",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_paragon_book_2",
+      "texture": "paragon_book_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_omniscient_book",
+      "texture": "omniscient_book",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_paragon_book",
+      "texture": "paragon_book",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_panzer_custom",
+      "texture": "panzer_custom",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ranged_cleave_2",
+      "texture": "ranged_cleave_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ranged_cleave_3",
+      "texture": "ranged_cleave_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_relearn_book_return",
+      "texture": "relearn_book_return",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_relearn_book_lua",
+      "texture": "relearn_book_lua",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_relearn_book_sss",
+      "texture": "relearn_book_sss",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_ranged_cleave",
+      "texture": "ranged_cleave",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_relearn_torn_page_lua",
+      "texture": "relearn_torn_page_lua",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_rune_forge",
+      "texture": "rune_forge",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_saw_wheel",
+      "texture": "saw_wheel",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_shivas_guard_2",
+      "texture": "shivas_guard_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_reroll_neutral_book",
+      "texture": "reroll_neutral_book",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_stone_of_recall",
+      "texture": "stone_of_recall",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_summoner_crown_2",
+      "texture": "summoner_crown_2",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_summoner_crown_3",
+      "texture": "summoner_crown_3",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_summoner_crown_1",
+      "texture": "summoner_crown_1",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_torture_pipe_1_datadriven",
+      "texture": "torture_pipe_1_datadriven",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_torture_pipe_2_datadriven",
+      "texture": "torture_pipe_2_datadriven",
+      "reason": "HTTP Error 404: Not Found"
+    },
+    {
+      "key": "item_wraith_dominator",
+      "texture": "wraith_dominator",
+      "reason": "HTTP Error 404: Not Found"
+    }
+  ]
+}

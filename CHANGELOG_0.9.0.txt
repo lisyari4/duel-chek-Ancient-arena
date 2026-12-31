@@ -1,0 +1,43 @@
+ANCIENT ARENA AI 0.9.0 — HISTORICAL DUEL MODEL PIPELINE
+
+- Replaced brittle single pHash matching with conservative multi-scale OpenCV matching.
+- Added regression tests using real duel-screen icon crops from the supplied capture.
+- Expanded icon downloader to use AbilityTextureName, the full pickable ability pool,
+  and base Dota 2 item catalog when available.
+- Added automatic first-run download of Dota 2 base constants and the official
+  Ancient Arena Wiki catalog: ability/item icons, names, categories, prices,
+  page text, item effects, and ability meta statistics where available.
+- Added public Ancient Arena match-history collector for player duel W/L, numeric
+  ability IDs, item image keys, player rating, and hero labels.
+- Added numeric ability-ID normalization for the 5000-offset values shown in match pages.
+- Added a weighted logistic historical duel-performance model with match-level holdout,
+  AUC/log-loss/Brier evaluation, and hard validation gates.
+- Integrated model output into LIVE analysis. If the model or icon coverage is not
+  adequate, no percentage is shown.
+- Added a GUI action and batch script to collect history and train the model.
+- Reduced unnecessary disk writes by saving only occupied icon crops.
+- Reduced OCR work by skipping gold OCR in the fast duel-analysis path.
+- Updated setup guide and Windows launch script to detect requirement changes.
+
+IMPORTANT LIMITATION
+The historical target is each player's aggregated duel win/loss record in a match.
+The resulting comparison is a population-based relative-strength estimate, not a
+frame-perfect simulation or a direct record of every head-to-head duel. The app
+will only enable estimates when the collected dataset passes validation gates.
+
+
+REPAIR UPDATE 0.9.1 — CURRENT SITE HISTORY PARSER
+
+- Fixed history-list parsing for the current Ancient Arena layout where the
+  player/winner is in the second table cell rather than the first.
+- Added support for current match detail pages: reads the per-player
+  data-duels JSON embedded in the Info button, instead of relying on the
+  visible final Duel summary column.
+- Extracts current hero, rating, ability icon texture keys, item icon keys,
+  wave and duration from the current match row.
+- Collector now records parser diagnostics and reports individual match errors
+  instead of silently discarding every failed match.
+- Added regression fixtures based on user-supplied match 977778910487 and
+  the current history table structure.
+- Verified on match 977778910487: 8 players, 140 duel outcomes, 70 wins,
+  70 losses; full player rows include hero, rating, abilities and items.

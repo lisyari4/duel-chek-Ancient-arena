@@ -1,0 +1,12 @@
+[
+ {"id":"borrowed_time","name":"Borrowed Time","role":"Неуязвимость","tags":["invulnerability"],"duration":4.0,"cooldown":60.0,"pvp_score":8.5,"pve_score":10.0,"verified":false,"notes":"Тестовые параметры; механика Ancient Arena не проверена."},
+ {"id":"phase_shift","name":"Phase Shift","role":"Недоступность для атак","tags":["untargetable"],"duration":2.0,"cooldown":6.0,"pvp_score":7.0,"pve_score":8.5,"verified":false},
+ {"id":"shadow_realm","name":"Shadow Realm","role":"Недоступность для атак","tags":["untargetable","damage"],"duration":3.0,"cooldown":14.0,"pvp_score":7.5,"pve_score":7.5,"verified":false},
+ {"id":"enrage","name":"Enrage","role":"Защитное окно","tags":["invulnerability"],"duration":5.0,"cooldown":50.0,"pvp_score":8.0,"pve_score":8.0,"verified":false,"notes":"Классификация и значения требуют проверки."},
+ {"id":"blade_mail","name":"Blade Mail","role":"Отражение урона","tags":["reflect"],"duration":5.5,"cooldown":25.0,"pvp_score":6.5,"pve_score":9.0,"verified":false,"notes":"Предмет включён как синергетический тег."},
+ {"id":"mr_break","name":"MR Reduction (placeholder)","role":"Снижение MR","tags":["magic_resist_reduction"],"cast_time":0.2,"duration":8.0,"cooldown":12.0,"magic_resistance_reduction_flat":0.2,"pvp_score":5.0,"pve_score":9.0,"verified":false},
+ {"id":"percent_spell","name":"Percent Damage (placeholder)","role":"Процентный урон","tags":["damage","percent_damage"],"cast_time":0.3,"cooldown":10.0,"damage":0.12,"damage_is_percent_max_hp":true,"pvp_score":6.0,"pve_score":9.5,"verified":false,"notes":"12% — только демонстрационное значение."},
+ {"id":"hard_aoe","name":"Hard AoE Control (placeholder)","role":"Резервный жёсткий контроль","tags":["hard_control"],"cast_time":0.8,"duration":3.0,"cooldown":18.0,"control_targets":8,"control_is_hard":true,"pvp_score":7.0,"pve_score":5.0,"verified":false},
+ {"id":"blink","name":"Blink Dagger","role":"Перемещение","tags":["mobility"],"cooldown":15.0,"pvp_score":6.5,"pve_score":5.5,"verified":false,"notes":"Не считается полной неуязвимостью."},
+ {"id":"duel_burst","name":"Duel Burst (placeholder)","role":"PvP урон","tags":["damage"],"cast_time":0.2,"cooldown":12.0,"damage":500.0,"pvp_score":10.0,"pve_score":3.0,"verified":false}
+]

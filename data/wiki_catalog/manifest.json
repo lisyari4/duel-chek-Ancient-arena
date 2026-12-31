@@ -1,0 +1,139 @@
+{
+  "source": "https://ancientarena.pro/wiki/items and https://ancientarena.pro/wiki/abilities",
+  "updated_utc": "2026-12-31T12:42:55Z",
+  "listed": {
+    "items": 294,
+    "abilities": 494
+  },
+  "downloaded": {
+    "item": 289,
+    "ability": 483
+  },
+  "details_fetched": {
+    "item": 259,
+    "ability": 494
+  },
+  "details_errors": {
+    "item": [
+      "item_null_talisman",
+      "item_magic_wand",
+      "item_mask_of_madness",
+      "item_butterfly_2",
+      "item_urn_of_shadows_custom",
+      "item_wraith_pact_custom",
+      "item_veil_of_discord",
+      "item_necronomicon",
+      "item_torture_pipe_2_datadriven",
+      "item_soul_booster",
+      "item_ultimate_scepter",
+      "item_octarine_core",
+      "item_summoner_crown_2",
+      "item_summoner_crown_3",
+      "item_shivas_guard_2",
+      "item_desolator",
+      "item_bfury",
+      "item_radiance",
+      "item_greater_crit",
+      "item_bloodthorn",
+      "item_heavens_halberd",
+      "item_kaya_and_sange",
+      "item_butterfly",
+      "item_yasha_and_kaya",
+      "item_talisman_of_evasion",
+      "item_hyperstone",
+      "item_extra_creature_explode_spider",
+      "item_extra_creature_warpine",
+      "item_extra_creature_satyr_trickster",
+      "item_extra_creature_polar_furbolg_champion",
+      "item_extra_creature_dark_troll_warlord",
+      "item_extra_creature_big_thunder_lizard",
+      "item_magnifying_monocle",
+      "item_enhancement_vampiric",
+      "item_mirror_shield"
+    ],
+    "ability": []
+  },
+  "missing_count": 16,
+  "missing": [
+    {
+      "kind": "item",
+      "key": "item_skadi",
+      "error": "Failed to fetch https://ancientarena.pro/images/items/item_skadi.webp: HTTP Error 429: Too Many Requests; Failed to fetch https://ancientarena.pro/wiki/item/item_skadi: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "item",
+      "key": "item_platemail",
+      "error": "Failed to fetch https://ancientarena.pro/images/items/item_platemail.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/wiki/item/item_platemail: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "item",
+      "key": "item_extra_creature_kobold",
+      "error": "Failed to fetch https://ancientarena.pro/images/items/item_extra_creature_kobold.webp: HTTP Error 429: Too Many Requests; Failed to fetch https://ancientarena.pro/images/items/item_extra_creature_kobold.png: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "item",
+      "key": "item_enhancement_fleetfooted_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/items/item_enhancement_fleetfooted_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/wiki/item/item_enhancement_fleetfooted_custom: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "item",
+      "key": "item_ex_machina_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/items/item_ex_machina_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/items/item_ex_machina_custom.png: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "undying_decay_lua",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/undying_decay_lua.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/undying_decay.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "enigma_demonic_conversion_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/enigma_demonic_conversion_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/enigma_demonic_conversion.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "luna_eclipse_lua",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/luna_eclipse_lua.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/luna_eclipse.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "ember_spirit_fire_remnant_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/ember_spirit_fire_remnant_custom.webp: HTTP Error 429: Too Many Requests; Failed to fetch https://ancientarena.pro/wiki/ability/ember_spirit_fire_remnant_custom: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "jakiro_liquid_fire_lua",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/jakiro_liquid_fire_lua.webp: HTTP Error 429: Too Many Requests; Failed to fetch https://ancientarena.pro/wiki/ability/jakiro_liquid_fire_lua: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "enigma_malefice_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/enigma_malefice_custom.webp: HTTP Error 429: Too Many Requests; Failed to fetch https://ancientarena.pro/wiki/ability/enigma_malefice_custom: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "drow_ranger_multishot_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/drow_ranger_multishot_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/wiki/ability/drow_ranger_multishot_custom: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "skywrath_mage_mystic_flare_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/skywrath_mage_mystic_flare_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/skywrath_mage_mystic_flare.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "terrorblade_reflection_lua",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/terrorblade_reflection_lua.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/terrorblade_reflection.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "nyx_assassin_spiked_carapace_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/nyx_assassin_spiked_carapace_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/images/abilities/webp/nyx_assassin_spiked_carapace.webp: HTTP Error 429: Too Many Requests"
+    },
+    {
+      "kind": "ability",
+      "key": "bristleback_viscous_nasal_goo_custom",
+      "error": "Failed to fetch https://ancientarena.pro/images/abilities/bristleback_viscous_nasal_goo_custom.webp: HTTP Error 404: Not Found; Failed to fetch https://ancientarena.pro/wiki/ability/bristleback_viscous_nasal_goo_custom: HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "archive": "dota2-customs-ancient-arena (1).zip",
+  "source_build": "1a5b3bb",
+  "counts": {
+    "ability_records": 532,
+    "item_records": 256,
+    "unit_records": 240,
+    "custom_hero_records": 80,
+    "hero_entries_in_pick_list": 128,
+    "pickable_ability_names": 480,
+    "linked_ability_names": 49,
+    "waves_extracted": 120,
+    "unique_wave_creep_types": 55,
+    "unresolved_wave_creep_types": 0
+  },
+  "unresolved_wave_creep_types": [],
+  "source_files": {
+    "abilities_custom": "scripts/npc/npc_abilities_custom.txt",
+    "abilities_base": "scripts/npc/kv/dota_abilities.txt",
+    "abilities_override": "scripts/npc/npc_abilities_override.txt",
+    "items_custom": "scripts/npc/npc_items_custom.txt",
+    "items_neutral": "scripts/npc/npc_neutral_items_custom.txt",
+    "units_custom": "scripts/npc/npc_units_custom.txt",
+    "units_precache": "scripts/npc/kv/precache_units.txt",
+    "heroes_custom": "scripts/npc/npc_heroes_custom.txt",
+    "hero_ability_list": "scripts/npc/npc_abilities_list.txt",
+    "rounds": "scripts/vscripts/constants/rounds_list.lua",
+    "main": "scripts/vscripts/constants/main.lua",
+    "round_controller": "scripts/vscripts/modules/round_controller.lua",
+    "rounds_lua": "scripts/vscripts/modules/rounds.lua",
+    "hero_builder": "scripts/vscripts/modules/hero_builder.lua",
+    "creep_modifier": "scripts/vscripts/modifiers/modifier_creep_controll.lua"
+  },
+  "notes": [
+    "KeyValues files are parsed without executing game scripts.",
+    "Lua wave definitions are structurally extracted; dynamic runtime substitutions are not evaluated.",
+    "A unit absent from these local KV files may still be defined by the base Dota 2 game and resolved by the engine."
+  ]
+}

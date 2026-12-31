@@ -1,0 +1,396 @@
+{
+  "source_build": "1a5b3bb",
+  "count": 65,
+  "icons": [
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/bfury_2_png.png",
+      "file": "custom_items/bfury_2.png",
+      "texture_name": "bfury_2",
+      "bytes": 12815
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/bfury_3_png.png",
+      "file": "custom_items/bfury_3.png",
+      "texture_name": "bfury_3",
+      "bytes": 13287
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/bloodstone_2_png.png",
+      "file": "custom_items/bloodstone_2.png",
+      "texture_name": "bloodstone_2",
+      "bytes": 11897
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/book_of_agility_png.png",
+      "file": "custom_items/book_of_agility.png",
+      "texture_name": "book_of_agility",
+      "bytes": 11743
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/book_of_intelligence_png.png",
+      "file": "custom_items/book_of_intelligence.png",
+      "texture_name": "book_of_intelligence",
+      "bytes": 11748
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/book_of_strength_png.png",
+      "file": "custom_items/book_of_strength.png",
+      "texture_name": "book_of_strength",
+      "bytes": 11421
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/butterfly_2_png.png",
+      "file": "custom_items/butterfly_2.png",
+      "texture_name": "butterfly_2",
+      "bytes": 13010
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/dark_moon_shard_png.png",
+      "file": "custom_items/dark_moon_shard.png",
+      "texture_name": "dark_moon_shard",
+      "bytes": 14934
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/essence_of_speed_png.png",
+      "file": "custom_items/essence_of_speed.png",
+      "texture_name": "essence_of_speed",
+      "bytes": 12204
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_big_thunder_lizard_png.png",
+      "file": "custom_items/extra_creature_big_thunder_lizard.png",
+      "texture_name": "extra_creature_big_thunder_lizard",
+      "bytes": 14964
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_centaur_khan_png.png",
+      "file": "custom_items/extra_creature_centaur_khan.png",
+      "texture_name": "extra_creature_centaur_khan",
+      "bytes": 14724
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_dark_troll_warlord_png.png",
+      "file": "custom_items/extra_creature_dark_troll_warlord.png",
+      "texture_name": "extra_creature_dark_troll_warlord",
+      "bytes": 14041
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_elf_wolf_png.png",
+      "file": "custom_items/extra_creature_elf_wolf.png",
+      "texture_name": "extra_creature_elf_wolf",
+      "bytes": 11287
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_explode_spider_png.png",
+      "file": "custom_items/extra_creature_explode_spider.png",
+      "texture_name": "extra_creature_explode_spider",
+      "bytes": 15510
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_ghost_png.png",
+      "file": "custom_items/extra_creature_ghost.png",
+      "texture_name": "extra_creature_ghost",
+      "bytes": 14878
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_gnoll_assassin_png.png",
+      "file": "custom_items/extra_creature_gnoll_assassin.png",
+      "texture_name": "extra_creature_gnoll_assassin",
+      "bytes": 14680
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_granite_golem_png.png",
+      "file": "custom_items/extra_creature_granite_golem.png",
+      "texture_name": "extra_creature_granite_golem",
+      "bytes": 15008
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_kobold_png.png",
+      "file": "custom_items/extra_creature_kobold.png",
+      "texture_name": "extra_creature_kobold",
+      "bytes": 12865
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_ogreseal_png.png",
+      "file": "custom_items/extra_creature_ogreseal.png",
+      "texture_name": "extra_creature_ogreseal",
+      "bytes": 13654
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_prowler_shaman_png.png",
+      "file": "custom_items/extra_creature_prowler_shaman.png",
+      "texture_name": "extra_creature_prowler_shaman",
+      "bytes": 14559
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_rock_golem_png.png",
+      "file": "custom_items/extra_creature_rock_golem.png",
+      "texture_name": "extra_creature_rock_golem",
+      "bytes": 15008
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_roshling_big_png.png",
+      "file": "custom_items/extra_creature_roshling_big.png",
+      "texture_name": "extra_creature_roshling_big",
+      "bytes": 14889
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_satyr_trickster_png.png",
+      "file": "custom_items/extra_creature_satyr_trickster.png",
+      "texture_name": "extra_creature_satyr_trickster",
+      "bytes": 16706
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_siltbreaker_png.png",
+      "file": "custom_items/extra_creature_siltbreaker.png",
+      "texture_name": "extra_creature_siltbreaker",
+      "bytes": 11513
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_spider_range_png.png",
+      "file": "custom_items/extra_creature_spider_range.png",
+      "texture_name": "extra_creature_spider_range",
+      "bytes": 13153
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_timber_spider_png.png",
+      "file": "custom_items/extra_creature_timber_spider.png",
+      "texture_name": "extra_creature_timber_spider",
+      "bytes": 14943
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/extra_creature_warpine_png.png",
+      "file": "custom_items/extra_creature_warpine.png",
+      "texture_name": "extra_creature_warpine",
+      "bytes": 11476
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/gem_shard_png.png",
+      "file": "custom_items/gem_shard.png",
+      "texture_name": "gem_shard",
+      "bytes": 10013
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/gleipnir_magic_custom_png.png",
+      "file": "custom_items/gleipnir_magic_custom.png",
+      "texture_name": "gleipnir_magic_custom",
+      "bytes": 14343
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/halberd_2_png.png",
+      "file": "custom_items/halberd_2.png",
+      "texture_name": "halberd_2",
+      "bytes": 12053
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/hellmask_png.png",
+      "file": "custom_items/hellmask.png",
+      "texture_name": "hellmask",
+      "bytes": 12646
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/hex_2_png.png",
+      "file": "custom_items/hex_2.png",
+      "texture_name": "hex_2",
+      "bytes": 11947
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_paragon_book_2_png.png",
+      "file": "custom_items/item_paragon_book_2.png",
+      "texture_name": "item_paragon_book_2",
+      "bytes": 12078
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_paragon_book_png.png",
+      "file": "custom_items/item_paragon_book.png",
+      "texture_name": "item_paragon_book",
+      "bytes": 12001
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_relearn_book_lua_png.png",
+      "file": "custom_items/item_relearn_book_lua.png",
+      "texture_name": "item_relearn_book_lua",
+      "bytes": 13612
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_relearn_book_return_png.png",
+      "file": "custom_items/item_relearn_book_return.png",
+      "texture_name": "item_relearn_book_return",
+      "bytes": 13612
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_relearn_book_sss_png.png",
+      "file": "custom_items/item_relearn_book_sss.png",
+      "texture_name": "item_relearn_book_sss",
+      "bytes": 13612
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_relearn_torn_page_lua_png.png",
+      "file": "custom_items/item_relearn_torn_page_lua.png",
+      "texture_name": "item_relearn_torn_page_lua",
+      "bytes": 11049
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/item_smoke_of_deceit_custom_png.png",
+      "file": "custom_items/item_smoke_of_deceit_custom.png",
+      "texture_name": "item_smoke_of_deceit_custom",
+      "bytes": 11377
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/kaya_2_lua_png.png",
+      "file": "custom_items/kaya_2_lua.png",
+      "texture_name": "kaya_2_lua",
+      "bytes": 11534
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/kaya_3_lua_png.png",
+      "file": "custom_items/kaya_3_lua.png",
+      "texture_name": "kaya_3_lua",
+      "bytes": 12584
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/kryptonyte_custom_png.png",
+      "file": "custom_items/kryptonyte_custom.png",
+      "texture_name": "kryptonyte_custom",
+      "bytes": 10396
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/magilys_custom_png.png",
+      "file": "custom_items/magilys_custom.png",
+      "texture_name": "magilys_custom",
+      "bytes": 12111
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/manta_2_png.png",
+      "file": "custom_items/manta_2.png",
+      "texture_name": "manta_2",
+      "bytes": 11612
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/monkey_crest_png.png",
+      "file": "custom_items/monkey_crest.png",
+      "texture_name": "monkey_crest",
+      "bytes": 13329
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/paragon_book_2_png.png",
+      "file": "custom_items/paragon_book_2.png",
+      "texture_name": "paragon_book_2",
+      "bytes": 12078
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/paragon_book_png.png",
+      "file": "custom_items/paragon_book.png",
+      "texture_name": "paragon_book",
+      "bytes": 12001
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/ranged_cleave_2_png.png",
+      "file": "custom_items/ranged_cleave_2.png",
+      "texture_name": "ranged_cleave_2",
+      "bytes": 12211
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/ranged_cleave_3_png.png",
+      "file": "custom_items/ranged_cleave_3.png",
+      "texture_name": "ranged_cleave_3",
+      "bytes": 12211
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/ranged_cleave_png.png",
+      "file": "custom_items/ranged_cleave.png",
+      "texture_name": "ranged_cleave",
+      "bytes": 11163
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/relearn_book_lua_png.png",
+      "file": "custom_items/relearn_book_lua.png",
+      "texture_name": "relearn_book_lua",
+      "bytes": 13612
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/relearn_book_return_png.png",
+      "file": "custom_items/relearn_book_return.png",
+      "texture_name": "relearn_book_return",
+      "bytes": 13586
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/relearn_book_sss_png.png",
+      "file": "custom_items/relearn_book_sss.png",
+      "texture_name": "relearn_book_sss",
+      "bytes": 12791
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/relearn_torn_page_lua_png.png",
+      "file": "custom_items/relearn_torn_page_lua.png",
+      "texture_name": "relearn_torn_page_lua",
+      "bytes": 11049
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/reroll_neutral_book_png.png",
+      "file": "custom_items/reroll_neutral_book.png",
+      "texture_name": "reroll_neutral_book",
+      "bytes": 11518
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/rune_forge_png.png",
+      "file": "custom_items/rune_forge.png",
+      "texture_name": "rune_forge",
+      "bytes": 12092
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/saw_wheel_png.png",
+      "file": "custom_items/saw_wheel.png",
+      "texture_name": "saw_wheel",
+      "bytes": 13142
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/shivas_guard_2_png.png",
+      "file": "custom_items/shivas_guard_2.png",
+      "texture_name": "shivas_guard_2",
+      "bytes": 14314
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/summoner_crown_1_png.png",
+      "file": "custom_items/summoner_crown_1.png",
+      "texture_name": "summoner_crown_1",
+      "bytes": 10403
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/summoner_crown_2_png.png",
+      "file": "custom_items/summoner_crown_2.png",
+      "texture_name": "summoner_crown_2",
+      "bytes": 10962
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/summoner_crown_3_png.png",
+      "file": "custom_items/summoner_crown_3.png",
+      "texture_name": "summoner_crown_3",
+      "bytes": 11712
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/torture_pipe_1_datadriven_png.png",
+      "file": "custom_items/torture_pipe_1_datadriven.png",
+      "texture_name": "torture_pipe_1_datadriven",
+      "bytes": 12450
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/torture_pipe_2_datadriven_png.png",
+      "file": "custom_items/torture_pipe_2_datadriven.png",
+      "texture_name": "torture_pipe_2_datadriven",
+      "bytes": 12521
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/void_spell_png.png",
+      "file": "custom_items/void_spell.png",
+      "texture_name": "void_spell",
+      "bytes": 12483
+    },
+    {
+      "source_path": "dota2-customs-ancient-arena/panorama/images/items/wraith_dominator_png.png",
+      "file": "custom_items/wraith_dominator.png",
+      "texture_name": "wraith_dominator",
+      "bytes": 12175
+    }
+  ]
+}

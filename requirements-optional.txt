@@ -1,0 +1,1 @@
+# Legacy compatibility file; LIVE screenshot analysis packages are in requirements.txt.

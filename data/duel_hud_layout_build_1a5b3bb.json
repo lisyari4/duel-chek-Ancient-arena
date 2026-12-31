@@ -1,0 +1,38 @@
+{
+  "layout_id": "duel_info_build_1a5b3bb_1920x1080",
+  "reference_resolution": [1920, 1080],
+  "source_files": [
+    "panorama/layout/custom_game/duel_info.xml",
+    "panorama/styles/custom_game/duel_info.css"
+  ],
+  "player_a": {
+    "header_ocr": [0, 215, 340, 265],
+    "hero_title_ocr": [0, 264, 340, 302],
+    "gold_ocr": [165, 264, 340, 303],
+    "item_grid_top": [134, 347],
+    "ability_grid_top": [5, 415]
+  },
+  "player_b": {
+    "header_ocr": [0, 531, 340, 581],
+    "hero_title_ocr": [0, 580, 340, 615],
+    "gold_ocr": [165, 580, 340, 620],
+    "vertical_offset_from_player_a": 316
+  },
+  "slot_geometry": {
+    "main_items": {"count": 6, "columns": 3, "slot_size": [32, 23], "step": [33, 24]},
+    "backpack_items": {"count": 3, "columns": 3, "slot_size": [32, 18], "y_offset": 48},
+    "ability_slots": {"count": 16, "columns": 8, "slot_size": [28, 28], "step": [30, 34]},
+    "innate": [97, 347, 28, 28],
+    "neutral_item": [236, 347, 32, 32],
+    "smoke_or_consumable": [236, 382, 32, 32]
+  },
+  "betting_panel_detector": {
+    "green_confirm_rectangles": [[420, 399, 622, 435], [420, 711, 622, 747]],
+    "green_pixel_ratio_threshold_each": 0.52
+  },
+  "notes": [
+    "Geometry is calibrated on one user-provided 1920x1080 screenshot; proportional scaling is applied for other resolutions.",
+    "Autodetection requires both green confirm buttons to be simultaneously visible.",
+    "Source archive build 1a5b3bb may not match the currently published Season 4 build."
+  ]
+}

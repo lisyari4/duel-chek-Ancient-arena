@@ -1,0 +1,3231 @@
+{
+  "source": "npc_abilities_list.txt interpreted according to KeyValues:LoadAbilities",
+  "heroes": {
+    "npc_dota_hero_earthshaker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "earthshaker_fissure"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "earthshaker_enchant_totem"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "earthshaker_aftershock"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "earthshaker_echo_slam"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_sven": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "sven_storm_bolt"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "sven_great_cleave"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "sven_warcry"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "sven_gods_strength_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_tiny": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "tiny_avalanche"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "tiny_toss"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "tiny_tree_grab_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "tiny_grow"
+        }
+      ],
+      "linked_abilities": {
+        "tiny_tree_grab_lua": {
+          "tiny_tree_throw_lua": "0",
+          "tiny_tree_channel_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_kunkka": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "kunkka_torrent"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "kunkka_tidebringer_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "kunkka_ghostship"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_beastmaster": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "beastmaster_wild_axes"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "beastmaster_summon_razorback"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "beastmaster_primal_roar"
+        }
+      ],
+      "linked_abilities": {
+        "beastmaster_summon_razorback": {
+          "beastmaster_summon_raptor": "0"
+        }
+      }
+    },
+    "npc_dota_hero_dragon_knight": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "dragon_knight_breathe_fire"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "dragon_knight_dragon_tail_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "dragon_knight_dragon_blood_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "dragon_knight_elder_dragon_form_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_rattletrap": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "rattletrap_battery_assault_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "rattletrap_power_cogs"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "rattletrap_rocket_flare"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "rattletrap_hookshot"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_antimage": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "antimage_mana_break"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "antimage_blink"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "antimage_counterspell"
+        }
+      ],
+      "linked_abilities": {
+        "antimage_mana_break": {
+          "antimage_mana_void": "0"
+        }
+      }
+    },
+    "npc_dota_hero_drow_ranger": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "drow_ranger_frost_arrows_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "drow_ranger_wave_of_silence"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "drow_ranger_multishot_custom"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "drow_ranger_marksmanship_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_juggernaut": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "juggernaut_blade_fury"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "juggernaut_healing_ward"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "juggernaut_blade_dance"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "juggernaut_omni_slash_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_mirana": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ability_mirana_starfall"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "mirana_arrow"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "mirana_leap"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "mirana_invis"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "mirana_solar_flare"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_muerta": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "muerta_dead_shot"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "muerta_the_calling"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "muerta_gunslinger_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "muerta_pierce_the_veil"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_morphling": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "morphling_waveform"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "morphling_adaptive_strike_agi"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "morphling_morph_agi"
+        }
+      ],
+      "linked_abilities": {
+        "morphling_adaptive_strike_agi": {
+          "morphling_adaptive_strike_str": "0"
+        },
+        "morphling_morph_agi": {
+          "morphling_morph_str": "0",
+          "morphling_morph": "0"
+        }
+      }
+    },
+    "npc_dota_hero_phantom_lancer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "phantom_lancer_spirit_lance"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "phantom_lancer_doppelwalk"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "phantom_lancer_phantom_edge"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "phantom_lancer_juxtapose_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_vengefulspirit": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "vengefulspirit_magic_missile_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "vengefulspirit_wave_of_terror"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "vengefulspirit_command_aura"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_crystal_maiden": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "crystal_maiden_crystal_nova"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "crystal_maiden_frostbite_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "crystal_maiden_brilliance_aura"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "crystal_maiden_freezing_field"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_puck": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "puck_illusory_orb"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "puck_waning_rift"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "puck_phase_shift_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "puck_dream_coil_custom"
+        }
+      ],
+      "linked_abilities": {
+        "puck_illusory_orb": {
+          "puck_ethereal_jaunt": "0"
+        }
+      }
+    },
+    "npc_dota_hero_storm_spirit": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "storm_spirit_static_remnant"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "storm_spirit_electric_vortex_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "storm_spirit_overload_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_windrunner": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "windrunner_windrun"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "windrunner_focusfire"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "windrunner_focusfire_whirlwind"
+        }
+      ],
+      "linked_abilities": {
+        "windrunner_focusfire_whirlwind": {
+          "windrunner_focusfire_cancel": "0"
+        }
+      }
+    },
+    "npc_dota_hero_zuus": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "zuus_arc_lightning_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "zuus_lightning_bolt_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "zuus_heavenly_jump_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "zuus_thundergods_wrath"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "zuus_thundergods_vengeance_custom"
+        },
+        {
+          "slot_or_key": "6",
+          "ability": "zuus_static_field_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_lina": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "lina_dragon_slave"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "lina_light_strike_array"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "lina_fiery_soul"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "lina_laguna_blade_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_shadow_shaman": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "shadow_shaman_ether_shock"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "shadow_shaman_voodoo"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "shadow_shaman_shackles_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "shadow_shaman_mass_serpent_ward"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_omniknight": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "omniknight_martyr"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "omniknight_hammer_of_purity_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "omniknight_guardian_angel"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_huskar": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "huskar_inner_fire_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "huskar_burning_spear"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "huskar_berserkers_blood"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "huskar_life_break"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_alchemist": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "alchemist_acid_spray"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ability_alchemist_unstable_concoction"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "alchemist_chemical_rage"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "alchemist_corrosive_weaponry"
+        }
+      ],
+      "linked_abilities": {
+        "ability_alchemist_unstable_concoction": {
+          "ability_alchemist_unstable_concoction_throw": "0"
+        }
+      }
+    },
+    "npc_dota_hero_brewmaster": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "brewmaster_thunder_clap"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "brewmaster_drunken_brawler"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "brewmaster_primal_split"
+        }
+      ],
+      "linked_abilities": {
+        "brewmaster_drunken_brawler": {
+          "brewmaster_cinder_brew": "0"
+        }
+      }
+    },
+    "npc_dota_hero_treant": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "treant_natures_grasp"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "treant_leech_seed_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "treant_living_armor"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "treant_overgrowth"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_wisp": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "wisp_tether"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "wisp_overcharge_custom"
+        }
+      ],
+      "linked_abilities": {
+        "wisp_tether": {
+          "wisp_tether_break": "0"
+        }
+      }
+    },
+    "npc_dota_hero_centaur": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "centaur_hoof_stomp"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "centaur_double_edge"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "centaur_return"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "centaur_stampede"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_riki": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "riki_smoke_screen"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "riki_blink_strike"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "riki_backstab_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "riki_tricks_of_the_trade_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_sniper": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "sniper_shrapnel"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "sniper_take_aim_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "sniper_assassinate_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_templar_assassin": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "templar_assassin_refraction"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "templar_assassin_meld"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "templar_assassin_psi_blades"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "templar_assassin_psionic_trap"
+        }
+      ],
+      "linked_abilities": {
+        "templar_assassin_psionic_trap": {
+          "templar_assassin_trap": "0"
+        }
+      }
+    },
+    "npc_dota_hero_luna": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "luna_lucent_beam_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "luna_moon_glaive"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "luna_lunar_orbit"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "luna_eclipse_lua"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_bounty_hunter": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "bounty_hunter_shuriken_toss"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "bounty_hunter_jinada"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "bounty_hunter_wind_walk"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "bounty_hunter_track"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_ursa": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ursa_earthshock"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ursa_overpower"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ursa_fury_swipes"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ursa_enrage"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_gyrocopter": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "gyrocopter_rocket_barrage"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "gyrocopter_homing_missile"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "gyrocopter_flak_cannon_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "gyrocopter_call_down"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_tinker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "tinker_laser"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "tinker_heat_seeking_missile_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "tinker_rearm_datadriven"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_furion": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "furion_force_of_nature_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "furion_wrath_of_nature"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_enchantress": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "enchantress_untouchable"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "enchantress_natures_attendants"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "enchantress_impetus"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_jakiro": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "jakiro_dual_breath"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "jakiro_ice_path"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "jakiro_liquid_fire_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "jakiro_macropyre"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_chen": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "chen_penitence_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "chen_divine_favor"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "chen_holy_persuasion_custom"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "chen_hand_of_god_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_silencer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "silencer_curse_of_the_silent"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "silencer_glaives_of_wisdom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "silencer_last_word"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "silencer_global_silence"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_ogre_magi": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ogre_magi_fireblast_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ogre_magi_ignite_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ogre_magi_bloodlust"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ogre_magi_multicast_lua"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_shredder": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "shredder_whirling_death"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "shredder_timber_chain"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "shredder_reactive_armor"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "shredder_chakram_lua"
+        }
+      ],
+      "linked_abilities": {
+        "shredder_chakram_lua": {
+          "shredder_chakram_lua_return": "0"
+        }
+      }
+    },
+    "npc_dota_hero_bristleback": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "bristleback_viscous_nasal_goo_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "bristleback_quill_spray"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "bristleback_warpath"
+        }
+      ],
+      "linked_abilities": {
+        "bristleback_quill_spray": {
+          "bristleback_bristleback_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_tusk": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "tusk_ice_shards"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "tusk_snowball"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "tusk_tag_team"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "tusk_walrus_punch"
+        }
+      ],
+      "linked_abilities": {
+        "tusk_snowball": {
+          "tusk_launch_snowball": "0"
+        }
+      }
+    },
+    "npc_dota_hero_elder_titan": {
+      "main_abilities": [
+        {
+          "slot_or_key": "2",
+          "ability": "elder_titan_natural_order"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ability_elder_titan_earth_splitter"
+        }
+      ],
+      "linked_abilities": {
+        "elder_titan_echo_stomp": {
+          "elder_titan_ancestral_spirit": "0",
+          "elder_titan_return_spirit": "0"
+        }
+      }
+    },
+    "npc_dota_hero_legion_commander": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ability_legion_commander_overwhelming_odds"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "legion_commander_press_the_attack_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "custom_legion_commander_duel"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_earth_spirit": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "earth_spirit_boulder_smash"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "earth_spirit_rolling_boulder"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "earth_spirit_geomagnetic_grip"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "earth_spirit_magnetize"
+        }
+      ],
+      "linked_abilities": {
+        "earth_spirit_boulder_smash": {
+          "earth_spirit_stone_caller": "1"
+        },
+        "earth_spirit_rolling_boulder": {
+          "earth_spirit_stone_caller": "1"
+        },
+        "earth_spirit_geomagnetic_grip": {
+          "earth_spirit_stone_caller": "1"
+        },
+        "earth_spirit_magnetize": {
+          "earth_spirit_stone_caller": "1"
+        }
+      }
+    },
+    "npc_dota_hero_phoenix": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "phoenix_icarus_dive"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "phoenix_fire_spirits"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "phoenix_sun_ray"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ability_phoenix_supernova"
+        }
+      ],
+      "linked_abilities": {
+        "phoenix_icarus_dive": {
+          "phoenix_icarus_dive_stop": "0"
+        },
+        "phoenix_sun_ray": {
+          "phoenix_sun_ray_toggle_move": "0",
+          "phoenix_sun_ray_stop": "0"
+        },
+        "phoenix_fire_spirits": {
+          "phoenix_launch_fire_spirit": "0"
+        }
+      }
+    },
+    "npc_dota_hero_lone_druid": {
+      "main_abilities": [
+        {
+          "slot_or_key": "2",
+          "ability": "lone_druid_savage_roar"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "lone_druid_spirit_link"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "lone_druid_true_form_custom"
+        }
+      ],
+      "linked_abilities": {
+        "lone_druid_true_form_custom": {
+          "lone_druid_true_form_battle_cry": "0"
+        }
+      }
+    },
+    "npc_dota_hero_naga_siren": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "naga_siren_mirror_image"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "naga_siren_ensnare"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "naga_siren_rip_tide_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "naga_siren_song_of_the_siren_custom"
+        }
+      ],
+      "linked_abilities": {
+        "naga_siren_song_of_the_siren_custom": {
+          "naga_siren_song_of_the_siren_cancel_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_troll_warlord": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "troll_warlord_whirling_axes_ranged"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "troll_warlord_fervor_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "troll_warlord_battle_trance"
+        }
+      ],
+      "linked_abilities": {
+        "troll_warlord_whirling_axes_ranged": {
+          "troll_warlord_whirling_axes_melee": "0"
+        }
+      }
+    },
+    "npc_dota_hero_ember_spirit": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ember_spirit_searing_chains"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ember_spirit_sleight_of_fist"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ember_spirit_flame_guard_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ember_spirit_fire_remnant_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_arc_warden": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "arc_warden_flux"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "arc_warden_magnetic_field"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "arc_warden_spark_wraith"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_rubick": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "rubick_telekinesis"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "rubick_fade_bolt"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "rubick_arcane_supremacy"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "rubick_spell_steal_custom"
+        }
+      ],
+      "linked_abilities": {
+        "rubick_telekinesis": {
+          "rubick_telekinesis_land": "0"
+        },
+        "rubick_spell_steal_custom": {
+          "rubick_empty1": "0"
+        }
+      }
+    },
+    "npc_dota_hero_disruptor": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "disruptor_thunder_strike"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ability_disruptor_kinetic_field"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "disruptor_static_storm_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_keeper_of_the_light": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "keeper_of_the_light_illuminate_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "keeper_of_the_light_radiant_bind_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "keeper_of_the_light_chakra_magic"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "keeper_of_the_light_spirit_form_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_skywrath_mage": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "skywrath_mage_arcane_bolt_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "skywrath_mage_concussive_shot"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "skywrath_mage_ancient_seal"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "skywrath_mage_mystic_flare_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_oracle": {
+      "main_abilities": [
+        {
+          "slot_or_key": "2",
+          "ability": "oracle_fates_edict"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "oracle_purifying_flames"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "oracle_false_promise_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_techies": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "techies_sticky_bomb"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "techies_reactive_tazer"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "techies_suicide"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "techies_land_mines"
+        }
+      ],
+      "linked_abilities": {
+        "techies_reactive_tazer": {
+          "techies_reactive_tazer_stop": "0"
+        }
+      }
+    },
+    "npc_dota_hero_axe": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "axe_berserkers_call"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "axe_counter_helix"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "axe_culling_blade_custom"
+        }
+      ],
+      "linked_abilities": {
+        "axe_berserkers_call": {
+          "axe_battle_hunger_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_pudge": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "pudge_meat_hook"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "pudge_rot"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "pudge_flesh_heap_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "pudge_dismember"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_sand_king": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "sandking_burrowstrike"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "sandking_sand_storm"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "sandking_epicenter"
+        }
+      ],
+      "linked_abilities": {
+        "sandking_burrowstrike": {
+          "sandking_caustic_finale_lua": "0"
+        }
+      }
+    },
+    "npc_dota_hero_slardar": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "slardar_slithereen_crush_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "slardar_bash"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "slardar_amplify_damage_custom"
+        }
+      ],
+      "linked_abilities": {
+        "slardar_slithereen_crush_custom": {
+          "slardar_sprint": "0"
+        }
+      }
+    },
+    "npc_dota_hero_tidehunter": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "tidehunter_gush_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "tidehunter_kraken_shell_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "tidehunter_anchor_smash_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "tidehunter_ravage"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_skeleton_king": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "skeleton_king_hellfire_blast"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "skeleton_king_vampiric_aura_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "skeleton_king_reincarnation"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_life_stealer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "life_stealer_rage"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "life_stealer_feast_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "life_stealer_infest"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "life_stealer_unfettered"
+        }
+      ],
+      "linked_abilities": {
+        "life_stealer_infest": {
+          "life_stealer_consume": "0"
+        }
+      }
+    },
+    "npc_dota_hero_bloodseeker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "bloodseeker_bloodrage_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "bloodseeker_blood_bath"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "bloodseeker_thirst"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "bloodseeker_rupture"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_nevermore": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "nevermore_shadowraze1_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "nevermore_dark_lord"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "shadow_fiend_requiem_of_souls_lua"
+        }
+      ],
+      "linked_abilities": {
+        "nevermore_shadowraze1_custom": {
+          "nevermore_shadowraze2_custom": "0",
+          "nevermore_shadowraze3_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_razor": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "razor_plasma_field"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "razor_static_link"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "razor_storm_surge"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "razor_eye_of_the_storm"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_venomancer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "venomancer_venomous_gale"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "venomancer_poison_nova_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_faceless_void": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "faceless_void_time_walk"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "faceless_void_time_dilation"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "faceless_void_time_lock_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "faceless_void_backtrack"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "faceless_void_chronosphere"
+        }
+      ],
+      "linked_abilities": {
+        "faceless_void_time_walk": {
+          "faceless_void_time_walk_reverse": "1"
+        }
+      }
+    },
+    "npc_dota_hero_phantom_assassin": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "phantom_assassin_stifling_dagger"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "phantom_assassin_stifling_dagger_nb2017"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "phantom_assassin_phantom_strike"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "phantom_assassin_blur_custom"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "phantom_assassin_coup_de_grace"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_viper": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "viper_poison_attack"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "viper_nethertoxin"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "viper_corrosive_skin"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "viper_viper_strike_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_bane": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "bane_enfeeble"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "bane_brain_sap_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "bane_nightmare"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "bane_fiends_grip"
+        }
+      ],
+      "linked_abilities": {
+        "bane_nightmare": {
+          "bane_nightmare_end": "0"
+        }
+      }
+    },
+    "npc_dota_hero_lich": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "lich_frost_nova"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "lich_sinister_gaze"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ability_lich_frost_shield"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "lich_chain_frost_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_lion": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "lion_impale"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "lion_voodoo"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "lion_mana_drain"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "lion_finger_of_death_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_witch_doctor": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "witch_doctor_paralyzing_cask"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "witch_doctor_voodoo_restoration_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "witch_doctor_maledict_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "witch_doctor_death_ward"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_enigma": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "enigma_malefice_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "enigma_demonic_conversion_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "enigma_midnight_pulse_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "enigma_black_hole"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_necrolyte": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "necrolyte_death_pulse"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "necrolyte_ghost_shroud"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "necrolyte_heartstopper_aura_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "necrolyte_reapers_scythe"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_warlock": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "warlock_fatal_bonds_lua"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "warlock_shadow_word"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "warlock_upheaval"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "warlock_rain_of_chaos"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_night_stalker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "night_stalker_void_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "night_stalker_crippling_fear"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "night_stalker_hunter_in_the_night_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "night_stalker_darkness_custom"
+        }
+      ],
+      "linked_abilities": {
+        "night_stalker_darkness_custom": {
+          "night_stalker_darkness_passive": "0"
+        }
+      }
+    },
+    "npc_dota_hero_doom_bringer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "doom_bringer_devour_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "doom_bringer_scorched_earth_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "doom_bringer_infernal_blade"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "doom_bringer_doom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_spirit_breaker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "spirit_breaker_bulldoze"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "spirit_breaker_greater_bash"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "spirit_breaker_nether_strike"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_lycan": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "lycan_summon_wolves"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "lycan_howl"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "lycan_feral_impulse"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "lycan_shapeshift_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_chaos_knight": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "chaos_knight_chaos_bolt"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "chaos_knight_reality_rift"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "chaos_knight_chaos_strike"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "chaos_knight_phantasm"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_undying": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "undying_decay_lua"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "undying_soul_rip"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "undying_tombstone_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "undying_flesh_golem_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_magnataur": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "magnataur_shockwave"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "magnataur_empower_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "magnataur_reverse_polarity"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "magnataur_reverse_reverse_polarity"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_clinkz": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "clinkz_strafe"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "clinkz_wind_walk"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "clinkz_tar_bomb"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_broodmother": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "broodmother_spawn_spiderlings"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "broodmother_spin_web"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "broodmother_silken_bola"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "broodmother_insatiable_hunger_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_weaver": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "weaver_the_swarm"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "weaver_shukuchi"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "weaver_time_lapse"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "frostivus2018_weaver_geminate_attack_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_spectre": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "spectre_spectral_dagger"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "spectre_desolate_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "spectre_dispersion_custom"
+        }
+      ],
+      "linked_abilities": {
+        "spectre_haunt_single": {
+          "spectre_reality": "0"
+        }
+      }
+    },
+    "npc_dota_hero_meepo": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "meepo_earthbind"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "meepo_ransack_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_nyx_assassin": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "nyx_assassin_impale"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "nyx_assassin_jolt"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "nyx_assassin_spiked_carapace_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "nyx_assassin_vendetta"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_slark": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "slark_dark_pact"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "slark_pounce"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "slark_essence_shift_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "slark_shadow_dance_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_queenofpain": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "queenofpain_shadow_strike"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "queenofpain_blink"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "queenofpain_scream_of_pain"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "queenofpain_sonic_wave"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_death_prophet": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "death_prophet_carrion_swarm"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "death_prophet_silence"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "death_prophet_spirit_siphon"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "death_prophet_exorcism"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_pugna": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ability_pugna_nether_blast"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "pugna_decrepify"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "pugna_ward_winter_2018"
+        },
+        {
+          "slot_or_key": "6",
+          "ability": "pugna_life_drain_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_dazzle": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "dazzle_poison_touch_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "dazzle_shallow_grave"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "dazzle_shadow_wave"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_leshrac": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "leshrac_split_earth"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "leshrac_diabolic_edict"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "leshrac_lightning_storm"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "leshrac_pulse_nova"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_dark_seer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "dark_seer_vacuum"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "dark_seer_ion_shell"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "dark_seer_surge"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "dark_seer_wall_of_replica_nb2017"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_batrider": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ability_batrider_sticky_napalm"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "batrider_flamebreak"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "batrider_firefly"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "batrider_flaming_lasso_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_abaddon": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "abaddon_death_coil"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "abaddon_aphotic_shield"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "abaddon_borrowed_time_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "abaddon_frostmourne"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_medusa": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "medusa_split_shot"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "medusa_mystic_snake"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "medusa_gorgon_grasp"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "medusa_stone_gaze"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_terrorblade": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "terrorblade_reflection_lua"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "terrorblade_conjure_image"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "custom_terrorblade_metamorphosis"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "terrorblade_sunder_datadriven"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_ancient_apparition": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ancient_apparition_cold_feet_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ancient_apparition_ice_vortex"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ancient_apparition_chilling_touch"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ancient_apparition_ice_blast"
+        }
+      ],
+      "linked_abilities": {
+        "ancient_apparition_ice_blast": {
+          "ancient_apparition_ice_blast_release": "0"
+        }
+      }
+    },
+    "npc_dota_hero_invoker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "invoker_forge_spirit_lua"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "invoker_deafening_blast_lua"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "invoker_chaos_meteor_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "invoker_alacrity_lua"
+        },
+        {
+          "slot_or_key": "6",
+          "ability": "invoker_tornado_lua"
+        },
+        {
+          "slot_or_key": "7",
+          "ability": "invoker_emp_lua"
+        },
+        {
+          "slot_or_key": "8",
+          "ability": "invoker_sun_strike_lua"
+        },
+        {
+          "slot_or_key": "9",
+          "ability": "invoker_cold_snap_lua"
+        },
+        {
+          "slot_or_key": "10",
+          "ability": "invoker_ghost_walk_lua"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_obsidian_destroyer": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "obsidian_destroyer_arcane_orb"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "obsidian_destroyer_astral_imprisonment"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "obsidian_destroyer_sanity_eclipse_lua"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_shadow_demon": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "shadow_demon_disruption"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "shadow_demon_shadow_poison"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "shadow_demon_demonic_purge"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "shadow_demon_disseminate_custom"
+        }
+      ],
+      "linked_abilities": {
+        "shadow_demon_shadow_poison": {
+          "shadow_demon_shadow_poison_release": "0"
+        }
+      }
+    },
+    "npc_dota_hero_visage": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "visage_grave_chill"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "visage_soul_assumption"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "visage_gravekeepers_cloak_lua"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "visage_summon_familiars"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_winter_wyvern": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "winter_wyvern_arctic_burn"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "winter_wyvern_splinter_blast"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "winter_wyvern_cold_embrace"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "winter_wyvern_winters_curse"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_abyssal_underlord": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "abyssal_underlord_firestorm_custom"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "abyssal_underlord_pit_of_malice"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "underlord_atrophy_aura_custom"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_monkey_king": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "monkey_king_boundless_strike"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "monkey_king_tree_dance"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "monkey_king_jingu_mastery_lua"
+        }
+      ],
+      "linked_abilities": {
+        "monkey_king_tree_dance": {
+          "monkey_king_primal_spring": "0",
+          "monkey_king_primal_spring_early": "0"
+        }
+      }
+    },
+    "npc_dota_hero_pangolier": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "pangolier_swashbuckle"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "pangolier_shield_crash_custom"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "pangolier_heartpiercer_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "pangolier_lucky_shot_custom"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "pangolier_gyroshell"
+        }
+      ],
+      "linked_abilities": {
+        "pangolier_gyroshell": {
+          "pangolier_gyroshell_stop": "0"
+        }
+      }
+    },
+    "npc_dota_hero_dark_willow": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "dark_willow_bramble_maze"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "dark_willow_shadow_realm"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "dark_willow_cursed_crown"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "dark_willow_bedlam"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_grimstroke": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "grimstroke_dark_artistry"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "grimstroke_ink_creature"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "grimstroke_spirit_walk_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "grimstroke_soul_chain"
+        }
+      ],
+      "linked_abilities": {
+        "grimstroke_spirit_walk_custom": {
+          "grimstroke_return_custom": "0"
+        }
+      }
+    },
+    "npc_dota_hero_mars": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "mars_spear"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "mars_gods_rebuke"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "mars_bulwark"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "mars_arena_of_blood"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_void_spirit": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "void_spirit_aether_remnant"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "void_spirit_dissimilate"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "void_spirit_resonant_pulse"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "void_spirit_astral_step"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_snapfire": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "snapfire_scatterblast"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "snapfire_firesnap_cookie"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "snapfire_lil_shredder_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "snapfire_mortimer_kisses"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_hoodwink": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "hoodwink_acorn_shot"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "hoodwink_bushwhack"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "hoodwink_scurry"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "hoodwink_sharpshooter"
+        }
+      ],
+      "linked_abilities": {
+        "hoodwink_sharpshooter": {
+          "hoodwink_sharpshooter_release": "0"
+        }
+      }
+    },
+    "npc_dota_hero_dawnbreaker": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "dawnbreaker_fire_wreath"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "dawnbreaker_celestial_hammer"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "dawnbreaker_luminosity_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "dawnbreaker_solar_guardian"
+        }
+      ],
+      "linked_abilities": {
+        "dawnbreaker_celestial_hammer": {
+          "dawnbreaker_converge": "0"
+        }
+      }
+    },
+    "npc_dota_hero_marci": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "marci_grapple"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ability_marci_unleash"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "marci_companion_run"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "marci_bodyguard"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_primal_beast": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "primal_beast_onslaught"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "primal_beast_trample"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "primal_beast_uproar"
+        }
+      ],
+      "linked_abilities": {
+        "primal_beast_onslaught": {
+          "primal_beast_onslaught_release": "0"
+        }
+      }
+    },
+    "npc_dota_hero_ringmaster": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "ringmaster_tame_the_beasts"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "ringmaster_the_box"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "ringmaster_impalement"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "ringmaster_wheel"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_kez": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "kez_echo_slash"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "kez_grappling_claw"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "kez_kazurai_katana_custom"
+        },
+        {
+          "slot_or_key": "4",
+          "ability": "kez_raptor_dance"
+        },
+        {
+          "slot_or_key": "5",
+          "ability": "kez_falcon_rush"
+        },
+        {
+          "slot_or_key": "6",
+          "ability": "kez_talon_toss"
+        },
+        {
+          "slot_or_key": "7",
+          "ability": "kez_shodo_sai"
+        },
+        {
+          "slot_or_key": "8",
+          "ability": "kez_ravens_veil"
+        }
+      ],
+      "linked_abilities": {
+        "kez_shodo_sai": {
+          "kez_shodo_sai_parry_cancel": "0"
+        }
+      }
+    },
+    "npc_dota_hero_largo": {
+      "main_abilities": [
+        {
+          "slot_or_key": "1",
+          "ability": "largo_catchy_lick"
+        },
+        {
+          "slot_or_key": "2",
+          "ability": "largo_frogstomp"
+        },
+        {
+          "slot_or_key": "3",
+          "ability": "largo_croak_of_genius"
+        }
+      ],
+      "linked_abilities": {}
+    },
+    "npc_dota_hero_general": {
+      "main_abilities": [],
+      "linked_abilities": {}
+    }
+  },
+  "pickable_ability_count": 480,
+  "linked_ability_count": 49,
+  "pickable_abilities": [
+    "abaddon_aphotic_shield",
+    "abaddon_borrowed_time_custom",
+    "abaddon_death_coil",
+    "abaddon_frostmourne",
+    "ability_alchemist_unstable_concoction",
+    "ability_batrider_sticky_napalm",
+    "ability_disruptor_kinetic_field",
+    "ability_elder_titan_earth_splitter",
+    "ability_legion_commander_overwhelming_odds",
+    "ability_lich_frost_shield",
+    "ability_marci_unleash",
+    "ability_mirana_starfall",
+    "ability_phoenix_supernova",
+    "ability_pugna_nether_blast",
+    "abyssal_underlord_firestorm_custom",
+    "abyssal_underlord_pit_of_malice",
+    "alchemist_acid_spray",
+    "alchemist_chemical_rage",
+    "alchemist_corrosive_weaponry",
+    "ancient_apparition_chilling_touch",
+    "ancient_apparition_cold_feet_custom",
+    "ancient_apparition_ice_blast",
+    "ancient_apparition_ice_vortex",
+    "antimage_blink",
+    "antimage_counterspell",
+    "antimage_mana_break",
+    "arc_warden_flux",
+    "arc_warden_magnetic_field",
+    "arc_warden_spark_wraith",
+    "axe_berserkers_call",
+    "axe_counter_helix",
+    "axe_culling_blade_custom",
+    "bane_brain_sap_custom",
+    "bane_enfeeble",
+    "bane_fiends_grip",
+    "bane_nightmare",
+    "batrider_firefly",
+    "batrider_flamebreak",
+    "batrider_flaming_lasso_custom",
+    "beastmaster_primal_roar",
+    "beastmaster_summon_razorback",
+    "beastmaster_wild_axes",
+    "bloodseeker_blood_bath",
+    "bloodseeker_bloodrage_custom",
+    "bloodseeker_rupture",
+    "bloodseeker_thirst",
+    "bounty_hunter_jinada",
+    "bounty_hunter_shuriken_toss",
+    "bounty_hunter_track",
+    "bounty_hunter_wind_walk",
+    "brewmaster_drunken_brawler",
+    "brewmaster_primal_split",
+    "brewmaster_thunder_clap",
+    "bristleback_quill_spray",
+    "bristleback_viscous_nasal_goo_custom",
+    "bristleback_warpath",
+    "broodmother_insatiable_hunger_custom",
+    "broodmother_silken_bola",
+    "broodmother_spawn_spiderlings",
+    "broodmother_spin_web",
+    "centaur_double_edge",
+    "centaur_hoof_stomp",
+    "centaur_return",
+    "centaur_stampede",
+    "chaos_knight_chaos_bolt",
+    "chaos_knight_chaos_strike",
+    "chaos_knight_phantasm",
+    "chaos_knight_reality_rift",
+    "chen_divine_favor",
+    "chen_hand_of_god_custom",
+    "chen_holy_persuasion_custom",
+    "chen_penitence_custom",
+    "clinkz_strafe",
+    "clinkz_tar_bomb",
+    "clinkz_wind_walk",
+    "crystal_maiden_brilliance_aura",
+    "crystal_maiden_crystal_nova",
+    "crystal_maiden_freezing_field",
+    "crystal_maiden_frostbite_custom",
+    "custom_legion_commander_duel",
+    "custom_terrorblade_metamorphosis",
+    "dark_seer_ion_shell",
+    "dark_seer_surge",
+    "dark_seer_vacuum",
+    "dark_seer_wall_of_replica_nb2017",
+    "dark_willow_bedlam",
+    "dark_willow_bramble_maze",
+    "dark_willow_cursed_crown",
+    "dark_willow_shadow_realm",
+    "dawnbreaker_celestial_hammer",
+    "dawnbreaker_fire_wreath",
+    "dawnbreaker_luminosity_custom",
+    "dawnbreaker_solar_guardian",
+    "dazzle_poison_touch_custom",
+    "dazzle_shadow_wave",
+    "dazzle_shallow_grave",
+    "death_prophet_carrion_swarm",
+    "death_prophet_exorcism",
+    "death_prophet_silence",
+    "death_prophet_spirit_siphon",
+    "disruptor_static_storm_custom",
+    "disruptor_thunder_strike",
+    "doom_bringer_devour_custom",
+    "doom_bringer_doom",
+    "doom_bringer_infernal_blade",
+    "doom_bringer_scorched_earth_custom",
+    "dragon_knight_breathe_fire",
+    "dragon_knight_dragon_blood_custom",
+    "dragon_knight_dragon_tail_custom",
+    "dragon_knight_elder_dragon_form_custom",
+    "drow_ranger_frost_arrows_custom",
+    "drow_ranger_marksmanship_custom",
+    "drow_ranger_multishot_custom",
+    "drow_ranger_wave_of_silence",
+    "earth_spirit_boulder_smash",
+    "earth_spirit_geomagnetic_grip",
+    "earth_spirit_magnetize",
+    "earth_spirit_rolling_boulder",
+    "earthshaker_aftershock",
+    "earthshaker_echo_slam",
+    "earthshaker_enchant_totem",
+    "earthshaker_fissure",
+    "elder_titan_natural_order",
+    "ember_spirit_fire_remnant_custom",
+    "ember_spirit_flame_guard_custom",
+    "ember_spirit_searing_chains",
+    "ember_spirit_sleight_of_fist",
+    "enchantress_impetus",
+    "enchantress_natures_attendants",
+    "enchantress_untouchable",
+    "enigma_black_hole",
+    "enigma_demonic_conversion_custom",
+    "enigma_malefice_custom",
+    "enigma_midnight_pulse_custom",
+    "faceless_void_backtrack",
+    "faceless_void_chronosphere",
+    "faceless_void_time_dilation",
+    "faceless_void_time_lock_custom",
+    "faceless_void_time_walk",
+    "frostivus2018_weaver_geminate_attack_custom",
+    "furion_force_of_nature_custom",
+    "furion_wrath_of_nature",
+    "grimstroke_dark_artistry",
+    "grimstroke_ink_creature",
+    "grimstroke_soul_chain",
+    "grimstroke_spirit_walk_custom",
+    "gyrocopter_call_down",
+    "gyrocopter_flak_cannon_lua",
+    "gyrocopter_homing_missile",
+    "gyrocopter_rocket_barrage",
+    "hoodwink_acorn_shot",
+    "hoodwink_bushwhack",
+    "hoodwink_scurry",
+    "hoodwink_sharpshooter",
+    "huskar_berserkers_blood",
+    "huskar_burning_spear",
+    "huskar_inner_fire_custom",
+    "huskar_life_break",
+    "invoker_alacrity_lua",
+    "invoker_chaos_meteor_lua",
+    "invoker_cold_snap_lua",
+    "invoker_deafening_blast_lua",
+    "invoker_emp_lua",
+    "invoker_forge_spirit_lua",
+    "invoker_ghost_walk_lua",
+    "invoker_sun_strike_lua",
+    "invoker_tornado_lua",
+    "jakiro_dual_breath",
+    "jakiro_ice_path",
+    "jakiro_liquid_fire_lua",
+    "jakiro_macropyre",
+    "juggernaut_blade_dance",
+    "juggernaut_blade_fury",
+    "juggernaut_healing_ward",
+    "juggernaut_omni_slash_custom",
+    "keeper_of_the_light_chakra_magic",
+    "keeper_of_the_light_illuminate_custom",
+    "keeper_of_the_light_radiant_bind_custom",
+    "keeper_of_the_light_spirit_form_custom",
+    "kez_echo_slash",
+    "kez_falcon_rush",
+    "kez_grappling_claw",
+    "kez_kazurai_katana_custom",
+    "kez_raptor_dance",
+    "kez_ravens_veil",
+    "kez_shodo_sai",
+    "kez_talon_toss",
+    "kunkka_ghostship",
+    "kunkka_tidebringer_custom",
+    "kunkka_torrent",
+    "largo_catchy_lick",
+    "largo_croak_of_genius",
+    "largo_frogstomp",
+    "legion_commander_press_the_attack_custom",
+    "leshrac_diabolic_edict",
+    "leshrac_lightning_storm",
+    "leshrac_pulse_nova",
+    "leshrac_split_earth",
+    "lich_chain_frost_custom",
+    "lich_frost_nova",
+    "lich_sinister_gaze",
+    "life_stealer_feast_custom",
+    "life_stealer_infest",
+    "life_stealer_rage",
+    "life_stealer_unfettered",
+    "lina_dragon_slave",
+    "lina_fiery_soul",
+    "lina_laguna_blade_custom",
+    "lina_light_strike_array",
+    "lion_finger_of_death_custom",
+    "lion_impale",
+    "lion_mana_drain",
+    "lion_voodoo",
+    "lone_druid_savage_roar",
+    "lone_druid_spirit_link",
+    "lone_druid_true_form_custom",
+    "luna_eclipse_lua",
+    "luna_lucent_beam_custom",
+    "luna_lunar_orbit",
+    "luna_moon_glaive",
+    "lycan_feral_impulse",
+    "lycan_howl",
+    "lycan_shapeshift_custom",
+    "lycan_summon_wolves",
+    "magnataur_empower_custom",
+    "magnataur_reverse_polarity",
+    "magnataur_reverse_reverse_polarity",
+    "magnataur_shockwave",
+    "marci_bodyguard",
+    "marci_companion_run",
+    "marci_grapple",
+    "mars_arena_of_blood",
+    "mars_bulwark",
+    "mars_gods_rebuke",
+    "mars_spear",
+    "medusa_gorgon_grasp",
+    "medusa_mystic_snake",
+    "medusa_split_shot",
+    "medusa_stone_gaze",
+    "meepo_earthbind",
+    "meepo_ransack_custom",
+    "mirana_arrow",
+    "mirana_invis",
+    "mirana_leap",
+    "mirana_solar_flare",
+    "monkey_king_boundless_strike",
+    "monkey_king_jingu_mastery_lua",
+    "monkey_king_tree_dance",
+    "morphling_adaptive_strike_agi",
+    "morphling_morph_agi",
+    "morphling_waveform",
+    "muerta_dead_shot",
+    "muerta_gunslinger_custom",
+    "muerta_pierce_the_veil",
+    "muerta_the_calling",
+    "naga_siren_ensnare",
+    "naga_siren_mirror_image",
+    "naga_siren_rip_tide_lua",
+    "naga_siren_song_of_the_siren_custom",
+    "necrolyte_death_pulse",
+    "necrolyte_ghost_shroud",
+    "necrolyte_heartstopper_aura_lua",
+    "necrolyte_reapers_scythe",
+    "nevermore_dark_lord",
+    "nevermore_shadowraze1_custom",
+    "night_stalker_crippling_fear",
+    "night_stalker_darkness_custom",
+    "night_stalker_hunter_in_the_night_custom",
+    "night_stalker_void_custom",
+    "nyx_assassin_impale",
+    "nyx_assassin_jolt",
+    "nyx_assassin_spiked_carapace_custom",
+    "nyx_assassin_vendetta",
+    "obsidian_destroyer_arcane_orb",
+    "obsidian_destroyer_astral_imprisonment",
+    "obsidian_destroyer_sanity_eclipse_lua",
+    "ogre_magi_bloodlust",
+    "ogre_magi_fireblast_custom",
+    "ogre_magi_ignite_custom",
+    "ogre_magi_multicast_lua",
+    "omniknight_guardian_angel",
+    "omniknight_hammer_of_purity_custom",
+    "omniknight_martyr",
+    "oracle_false_promise_custom",
+    "oracle_fates_edict",
+    "oracle_purifying_flames",
+    "pangolier_gyroshell",
+    "pangolier_heartpiercer_custom",
+    "pangolier_lucky_shot_custom",
+    "pangolier_shield_crash_custom",
+    "pangolier_swashbuckle",
+    "phantom_assassin_blur_custom",
+    "phantom_assassin_coup_de_grace",
+    "phantom_assassin_phantom_strike",
+    "phantom_assassin_stifling_dagger",
+    "phantom_assassin_stifling_dagger_nb2017",
+    "phantom_lancer_doppelwalk",
+    "phantom_lancer_juxtapose_custom",
+    "phantom_lancer_phantom_edge",
+    "phantom_lancer_spirit_lance",
+    "phoenix_fire_spirits",
+    "phoenix_icarus_dive",
+    "phoenix_sun_ray",
+    "primal_beast_onslaught",
+    "primal_beast_trample",
+    "primal_beast_uproar",
+    "puck_dream_coil_custom",
+    "puck_illusory_orb",
+    "puck_phase_shift_custom",
+    "puck_waning_rift",
+    "pudge_dismember",
+    "pudge_flesh_heap_lua",
+    "pudge_meat_hook",
+    "pudge_rot",
+    "pugna_decrepify",
+    "pugna_life_drain_custom",
+    "pugna_ward_winter_2018",
+    "queenofpain_blink",
+    "queenofpain_scream_of_pain",
+    "queenofpain_shadow_strike",
+    "queenofpain_sonic_wave",
+    "rattletrap_battery_assault_custom",
+    "rattletrap_hookshot",
+    "rattletrap_power_cogs",
+    "rattletrap_rocket_flare",
+    "razor_eye_of_the_storm",
+    "razor_plasma_field",
+    "razor_static_link",
+    "razor_storm_surge",
+    "riki_backstab_custom",
+    "riki_blink_strike",
+    "riki_smoke_screen",
+    "riki_tricks_of_the_trade_custom",
+    "ringmaster_impalement",
+    "ringmaster_tame_the_beasts",
+    "ringmaster_the_box",
+    "ringmaster_wheel",
+    "rubick_arcane_supremacy",
+    "rubick_fade_bolt",
+    "rubick_spell_steal_custom",
+    "rubick_telekinesis",
+    "sandking_burrowstrike",
+    "sandking_epicenter",
+    "sandking_sand_storm",
+    "shadow_demon_demonic_purge",
+    "shadow_demon_disruption",
+    "shadow_demon_disseminate_custom",
+    "shadow_demon_shadow_poison",
+    "shadow_fiend_requiem_of_souls_lua",
+    "shadow_shaman_ether_shock",
+    "shadow_shaman_mass_serpent_ward",
+    "shadow_shaman_shackles_custom",
+    "shadow_shaman_voodoo",
+    "shredder_chakram_lua",
+    "shredder_reactive_armor",
+    "shredder_timber_chain",
+    "shredder_whirling_death",
+    "silencer_curse_of_the_silent",
+    "silencer_glaives_of_wisdom",
+    "silencer_global_silence",
+    "silencer_last_word",
+    "skeleton_king_hellfire_blast",
+    "skeleton_king_reincarnation",
+    "skeleton_king_vampiric_aura_custom",
+    "skywrath_mage_ancient_seal",
+    "skywrath_mage_arcane_bolt_custom",
+    "skywrath_mage_concussive_shot",
+    "skywrath_mage_mystic_flare_custom",
+    "slardar_amplify_damage_custom",
+    "slardar_bash",
+    "slardar_slithereen_crush_custom",
+    "slark_dark_pact",
+    "slark_essence_shift_lua",
+    "slark_pounce",
+    "slark_shadow_dance_custom",
+    "snapfire_firesnap_cookie",
+    "snapfire_lil_shredder_custom",
+    "snapfire_mortimer_kisses",
+    "snapfire_scatterblast",
+    "sniper_assassinate_custom",
+    "sniper_shrapnel",
+    "sniper_take_aim_custom",
+    "spectre_desolate_custom",
+    "spectre_dispersion_custom",
+    "spectre_spectral_dagger",
+    "spirit_breaker_bulldoze",
+    "spirit_breaker_greater_bash",
+    "spirit_breaker_nether_strike",
+    "storm_spirit_electric_vortex_custom",
+    "storm_spirit_overload_custom",
+    "storm_spirit_static_remnant",
+    "sven_gods_strength_custom",
+    "sven_great_cleave",
+    "sven_storm_bolt",
+    "sven_warcry",
+    "techies_land_mines",
+    "techies_reactive_tazer",
+    "techies_sticky_bomb",
+    "techies_suicide",
+    "templar_assassin_meld",
+    "templar_assassin_psi_blades",
+    "templar_assassin_psionic_trap",
+    "templar_assassin_refraction",
+    "terrorblade_conjure_image",
+    "terrorblade_reflection_lua",
+    "terrorblade_sunder_datadriven",
+    "tidehunter_anchor_smash_lua",
+    "tidehunter_gush_custom",
+    "tidehunter_kraken_shell_custom",
+    "tidehunter_ravage",
+    "tinker_heat_seeking_missile_lua",
+    "tinker_laser",
+    "tinker_rearm_datadriven",
+    "tiny_avalanche",
+    "tiny_grow",
+    "tiny_toss",
+    "tiny_tree_grab_lua",
+    "treant_leech_seed_custom",
+    "treant_living_armor",
+    "treant_natures_grasp",
+    "treant_overgrowth",
+    "troll_warlord_battle_trance",
+    "troll_warlord_fervor_custom",
+    "troll_warlord_whirling_axes_ranged",
+    "tusk_ice_shards",
+    "tusk_snowball",
+    "tusk_tag_team",
+    "tusk_walrus_punch",
+    "underlord_atrophy_aura_custom",
+    "undying_decay_lua",
+    "undying_flesh_golem_custom",
+    "undying_soul_rip",
+    "undying_tombstone_lua",
+    "ursa_earthshock",
+    "ursa_enrage",
+    "ursa_fury_swipes",
+    "ursa_overpower",
+    "vengefulspirit_command_aura",
+    "vengefulspirit_magic_missile_custom",
+    "vengefulspirit_wave_of_terror",
+    "venomancer_poison_nova_custom",
+    "venomancer_venomous_gale",
+    "viper_corrosive_skin",
+    "viper_nethertoxin",
+    "viper_poison_attack",
+    "viper_viper_strike_custom",
+    "visage_grave_chill",
+    "visage_gravekeepers_cloak_lua",
+    "visage_soul_assumption",
+    "visage_summon_familiars",
+    "void_spirit_aether_remnant",
+    "void_spirit_astral_step",
+    "void_spirit_dissimilate",
+    "void_spirit_resonant_pulse",
+    "warlock_fatal_bonds_lua",
+    "warlock_rain_of_chaos",
+    "warlock_shadow_word",
+    "warlock_upheaval",
+    "weaver_shukuchi",
+    "weaver_the_swarm",
+    "weaver_time_lapse",
+    "windrunner_focusfire",
+    "windrunner_focusfire_whirlwind",
+    "windrunner_windrun",
+    "winter_wyvern_arctic_burn",
+    "winter_wyvern_cold_embrace",
+    "winter_wyvern_splinter_blast",
+    "winter_wyvern_winters_curse",
+    "wisp_overcharge_custom",
+    "wisp_tether",
+    "witch_doctor_death_ward",
+    "witch_doctor_maledict_custom",
+    "witch_doctor_paralyzing_cask",
+    "witch_doctor_voodoo_restoration_custom",
+    "zuus_arc_lightning_custom",
+    "zuus_heavenly_jump_custom",
+    "zuus_lightning_bolt_custom",
+    "zuus_static_field_custom",
+    "zuus_thundergods_vengeance_custom",
+    "zuus_thundergods_wrath"
+  ]
+}

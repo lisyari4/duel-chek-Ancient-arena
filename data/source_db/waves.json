@@ -1,0 +1,1262 @@
+{
+  "max_rounds": 120,
+  "round_groups": [
+    {
+      "group": 1,
+      "min_round": 1,
+      "max_round": 20,
+      "randomize": false
+    },
+    {
+      "group": 2,
+      "min_round": 20,
+      "max_round": 40,
+      "randomize": true
+    },
+    {
+      "group": 3,
+      "min_round": 40,
+      "max_round": 60,
+      "randomize": true
+    },
+    {
+      "group": 4,
+      "min_round": 60,
+      "max_round": 80,
+      "randomize": true
+    },
+    {
+      "group": 5,
+      "min_round": 80,
+      "max_round": 100,
+      "randomize": true
+    },
+    {
+      "group": 6,
+      "min_round": 101,
+      "max_round": 120,
+      "randomize": true
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "name_token": "#ROUNDS_Kobolds",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_kobold": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 2,
+      "name_token": "#ROUNDS_GreevilsTier2",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_greevil": 6,
+        "npc_dota_giant_wolf": 3
+      },
+      "creep_count_total": 9
+    },
+    {
+      "round": 3,
+      "name_token": "#ROUNDS_Skeletons",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_skeleton": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 4,
+      "name_token": "#ROUNDS_Kobolds2",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_kobold": 4,
+        "npc_dota_kobold_tunneler": 2,
+        "npc_dota_kobold_taskmaster": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 5,
+      "name_token": "#ROUNDS_Cones",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_warpine_cone_custom": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 6,
+      "name_token": "#ROUNDS_ExplodeSpider",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_explode_spider": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 7,
+      "name_token": "#ROUNDS_Crocos",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_crocodilian": 6,
+        "npc_dota_crocodilian_ranged": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 8,
+      "name_token": "#ROUNDS_Chameleons",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_chameleon": 6,
+        "npc_dota_chameleon_ranged": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 9,
+      "name_token": "#ROUNDS_Ogres",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_mauler": 4,
+        "npc_dota_ogre_magi": 2
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 10,
+      "name_token": "#ROUNDS_cemetery",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_skeleton": 5,
+        "npc_dota_fel_beast": 2,
+        "npc_dota_ghost": 1
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 11,
+      "name_token": "#ROUNDS_TimberSpider",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_timber_spider": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 12,
+      "name_token": "#ROUNDS_Centaurus",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_centaur_outrunner": 5,
+        "npc_dota_centaur_khan": 1
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 13,
+      "name_token": "#ROUNDS_wildkin",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_big_wildkin_sovuh": 1,
+        "npc_dota_wildkin": 5
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 14,
+      "name_token": "#ROUNDS_HarpyShock",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_harpy_scout": 5,
+        "npc_dota_harpy_storm": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 15,
+      "name_token": "#ROUNDS_Wolfs",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_giant_wolf": 5,
+        "npc_dota_alpha_wolf": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 16,
+      "name_token": "#ROUNDS_Gnolls",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_gnoll_assassin": 7
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 17,
+      "name_token": "#ROUNDS_Fallen_Beasts",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_fel_beast": 6
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 18,
+      "name_token": "#ROUNDS_Gnolls",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_gnoll_assassin": 7
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 19,
+      "name_token": "#ROUNDS_Fallen_Beasts",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_fel_beast": 6,
+        "npc_dota_ghost": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 20,
+      "name_token": "#ROUNDS_Golems",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_rock_golem": 5,
+        "npc_dota_granite_golem": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 21,
+      "name_token": "#ROUNDS_ElfWolfs",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_elf_wolf": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 22,
+      "name_token": "#ROUNDS_TrollSquad",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll": 4,
+        "npc_dota_forest_troll_high_priest": 2
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 23,
+      "name_token": "#ROUNDS_SatyrMix",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_satyr_trickster": 5,
+        "npc_dota_satyr_soulstealer": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 24,
+      "name_token": "#ROUNDS_Centaurus",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_centaur_outrunner": 6,
+        "npc_dota_centaur_khan": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 25,
+      "name_token": "#ROUNDS_Urses",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_polar_furbolg_ursa_warrior": 2,
+        "npc_dota_polar_furbolg_champion": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 26,
+      "name_token": "#ROUNDS_Kobolds2",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_kobold": 3,
+        "npc_dota_kobold_tunneler": 3,
+        "npc_dota_kobold_taskmaster": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 27,
+      "name_token": "#ROUNDS_Golems",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_rock_golem": 5,
+        "npc_dota_granite_golem": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 28,
+      "name_token": "#ROUNDS_OgresBig",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_warlord": 2,
+        "npc_dota_ogre_mauler": 4
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 29,
+      "name_token": "#ROUNDS_ToxinSpiders",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_spider_melee": 5,
+        "npc_dota_spider_range": 3
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 30,
+      "name_token": "#ROUNDS_VOTE",
+      "type": "VOTING",
+      "creeps": {},
+      "creep_count_total": 0
+    },
+    {
+      "round": 31,
+      "name_token": "#ROUNDS_BlackDragonFlight",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_drake": 5,
+        "npc_dota_black_dragon": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 32,
+      "name_token": "#ROUNDS_ProwlerAmbush",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_prowler_acolyte": 5,
+        "npc_dota_prowler_shaman": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 33,
+      "name_token": "#ROUNDS_FrostbittenGiants",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_frostbitten_mage": 5,
+        "npc_dota_frostbitten_gaint": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 34,
+      "name_token": "#ROUNDS_HarpyShock",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_harpy_scout": 5,
+        "npc_dota_harpy_storm": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 35,
+      "name_token": "#ROUNDS_OgreWarlord",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_mauler": 6,
+        "npc_dota_ogre_warlord": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 36,
+      "name_token": "#ROUNDS_SiltbreakerGuard",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_siltbreaker_blue": 4,
+        "npc_dota_siltbreaker_red": 2
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 37,
+      "name_token": "#ROUNDS_RoshanFamily",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 5,
+        "npc_dota_roshling_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 38,
+      "name_token": "#ROUNDS_OgreSealElite",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogreseal": 5,
+        "npc_dota_ogreseal_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 39,
+      "name_token": "#ROUNDS_TrollSquad",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll": 5,
+        "npc_dota_forest_troll_high_priest": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 40,
+      "name_token": "#ROUNDS_Roshan",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshan": 1
+      },
+      "creep_count_total": 1
+    },
+    {
+      "round": 41,
+      "name_token": "#ROUNDS_Centaurus",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_centaur_outrunner": 5,
+        "npc_dota_centaur_khan": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 42,
+      "name_token": "#ROUNDS_Urses",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_polar_furbolg_ursa_warrior": 2,
+        "npc_dota_polar_furbolg_champion": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 43,
+      "name_token": "#ROUNDS_MixWave",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 1,
+        "npc_dota_spider_range": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_frostbitten_gaint": 1
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 44,
+      "name_token": "#ROUNDS_wildkin",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_big_wildkin_sovuh": 2,
+        "npc_dota_wildkin": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 45,
+      "name_token": "#ROUNDS_cemetery",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_skeleton": 4,
+        "npc_dota_fel_beast": 3,
+        "npc_dota_ghost": 2
+      },
+      "creep_count_total": 9
+    },
+    {
+      "round": 46,
+      "name_token": "#ROUNDS_ElfWolfs",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_elf_wolf": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 47,
+      "name_token": "#ROUNDS_MudGolems",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_mud_golem": 7
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 48,
+      "name_token": "#ROUNDS_SatyrMix",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_satyr_trickster": 4,
+        "npc_dota_satyr_hellcaller": 1,
+        "npc_dota_satyr_soulstealer": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 49,
+      "name_token": "#ROUNDS_ExplodeSpider",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_explode_spider": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 50,
+      "name_token": "#ROUNDS_VOTE",
+      "type": "VOTING",
+      "creeps": {},
+      "creep_count_total": 0
+    },
+    {
+      "round": 51,
+      "name_token": "#ROUNDS_AntiMagic",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 2,
+        "npc_dota_granite_golem": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_mud_golem": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 52,
+      "name_token": "#ROUNDS_Wolfs",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_giant_wolf": 6,
+        "npc_dota_alpha_wolf": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 53,
+      "name_token": "#ROUNDS_OgreWarlord",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_mauler": 6,
+        "npc_dota_ogre_warlord": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 54,
+      "name_token": "#ROUNDS_RoshanFamily",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 5,
+        "npc_dota_roshling_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 55,
+      "name_token": "#ROUNDS_ProwlerAmbush",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_prowler_shaman": 2,
+        "npc_dota_prowler_acolyte": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 56,
+      "name_token": "#ROUNDS_Kobolds2",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_kobold": 4,
+        "npc_dota_kobold_tunneler": 3,
+        "npc_dota_kobold_taskmaster": 2
+      },
+      "creep_count_total": 9
+    },
+    {
+      "round": 57,
+      "name_token": "#ROUNDS_MixWave",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 1,
+        "npc_dota_spider_range": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_frostbitten_gaint": 1
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 58,
+      "name_token": "#ROUNDS_OgreSealElite",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogreseal": 5,
+        "npc_dota_ogreseal_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 59,
+      "name_token": "#ROUNDS_Crocos",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_crocodilian": 5,
+        "npc_dota_crocodilian_ranged": 3
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 60,
+      "name_token": "#ROUNDS_Wildkin",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_big_wildkin_sovuh": 2,
+        "npc_dota_wildkin": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 61,
+      "name_token": "#ROUNDS_Nyan",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_nian": 1
+      },
+      "creep_count_total": 1
+    },
+    {
+      "round": 62,
+      "name_token": "#ROUNDS_SiltbreakerGuard",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_siltbreaker_blue": 4,
+        "npc_dota_siltbreaker_red": 2
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 63,
+      "name_token": "#ROUNDS_TimberSpider",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_timber_spider": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 64,
+      "name_token": "#ROUNDS_BlackDragonFlight",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_drake": 5,
+        "npc_dota_black_dragon": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 65,
+      "name_token": "#ROUNDS_AntiWarriors",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_elf_wolf": 2,
+        "npc_dota_timber_spider": 2,
+        "npc_dota_siltbreaker_red": 1,
+        "npc_dota_big_thunder_lizard": 1,
+        "npc_dota_spider_range": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 66,
+      "name_token": "#ROUNDS_Urses",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_polar_furbolg_ursa_warrior": 2,
+        "npc_dota_polar_furbolg_champion": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 67,
+      "name_token": "#ROUNDS_Golems",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_rock_golem": 5,
+        "npc_dota_granite_golem": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 68,
+      "name_token": "#ROUNDS_SatyrMix",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_satyr_trickster": 4,
+        "npc_dota_satyr_hellcaller": 2,
+        "npc_dota_satyr_soulstealer": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 69,
+      "name_token": "#ROUNDS_TrollSquad",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll": 5,
+        "npc_dota_forest_troll_high_priest": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 70,
+      "name_token": "#ROUNDS_VOTE",
+      "type": "VOTING",
+      "creeps": {},
+      "creep_count_total": 0
+    },
+    {
+      "round": 71,
+      "name_token": "#ROUNDS_RoshanFamily",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 5,
+        "npc_dota_roshling_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 72,
+      "name_token": "#ROUNDS_ToxinSpiders",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_spider_melee": 5,
+        "npc_dota_spider_range": 3
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 73,
+      "name_token": "#ROUNDS_MixWave",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 1,
+        "npc_dota_spider_range": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_frostbitten_gaint": 1
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 74,
+      "name_token": "#ROUNDS_BlackDragonFlight",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_dragon": 2,
+        "npc_dota_black_drake": 4
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 75,
+      "name_token": "#ROUNDS_ProwlerAmbush",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_prowler_shaman": 2,
+        "npc_dota_prowler_acolyte": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 76,
+      "name_token": "#ROUNDS_ExplodeSpider",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_explode_spider": 8
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 77,
+      "name_token": "#ROUNDS_OgreSealElite",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogreseal": 5,
+        "npc_dota_ogreseal_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 78,
+      "name_token": "#ROUNDS_FrostbittenGiants",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_frostbitten_mage": 5,
+        "npc_dota_frostbitten_gaint": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 79,
+      "name_token": "#ROUNDS_OgreWarlord",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_mauler": 6,
+        "npc_dota_ogre_warlord": 2
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 80,
+      "name_token": "#ROUNDS_Roshan",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshan": 1
+      },
+      "creep_count_total": 1
+    },
+    {
+      "round": 81,
+      "name_token": "#ROUNDS_BlackDragonFlight",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_drake": 5,
+        "npc_dota_black_dragon": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 82,
+      "name_token": "#ROUNDS_ToxinSpiders",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_spider_melee": 5,
+        "npc_dota_spider_range": 3
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 83,
+      "name_token": "#ROUNDS_SiltbreakerGuard",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_siltbreaker_blue": 5,
+        "npc_dota_siltbreaker_red": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 84,
+      "name_token": "#ROUNDS_Urses",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_polar_furbolg_ursa_warrior": 2,
+        "npc_dota_polar_furbolg_champion": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 85,
+      "name_token": "#ROUNDS_RoshanFamily",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 5,
+        "npc_dota_roshling_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 86,
+      "name_token": "#ROUNDS_TrollSquad",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll": 5,
+        "npc_dota_forest_troll_high_priest": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 87,
+      "name_token": "#ROUNDS_AntiMagic",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 2,
+        "npc_dota_granite_golem": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_mud_golem": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 88,
+      "name_token": "#ROUNDS_ProwlerAmbush",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_prowler_shaman": 2,
+        "npc_dota_prowler_acolyte": 5
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 89,
+      "name_token": "#ROUNDS_AntiWarriors",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_elf_wolf": 2,
+        "npc_dota_timber_spider": 2,
+        "npc_dota_siltbreaker_red": 1,
+        "npc_dota_big_thunder_lizard": 1,
+        "npc_dota_spider_range": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 90,
+      "name_token": "#ROUNDS_VOTE",
+      "type": "VOTING",
+      "creeps": {},
+      "creep_count_total": 0
+    },
+    {
+      "round": 91,
+      "name_token": "#ROUNDS_BlackDragonFlight",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_drake": 5,
+        "npc_dota_black_dragon": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 92,
+      "name_token": "#ROUNDS_OgreSealElite",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogreseal": 5,
+        "npc_dota_ogreseal_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 93,
+      "name_token": "#ROUNDS_SiltbreakerGuard",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_siltbreaker_blue": 4,
+        "npc_dota_siltbreaker_red": 2
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 94,
+      "name_token": "#ROUNDS_ToxinSpiders",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_spider_melee": 5,
+        "npc_dota_spider_range": 3
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 95,
+      "name_token": "#ROUNDS_RoshanFamily",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 5,
+        "npc_dota_roshling_big": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 96,
+      "name_token": "#ROUNDS_FrostbittenGiants",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_frostbitten_mage": 5,
+        "npc_dota_frostbitten_gaint": 2
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 97,
+      "name_token": "#ROUNDS_AntiMagic",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 2,
+        "npc_dota_granite_golem": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_mud_golem": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 98,
+      "name_token": "#ROUNDS_AntiWarriors",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_elf_wolf": 2,
+        "npc_dota_timber_spider": 2,
+        "npc_dota_siltbreaker_red": 1,
+        "npc_dota_big_thunder_lizard": 1,
+        "npc_dota_spider_range": 1
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 99,
+      "name_token": "#ROUNDS_MixWave",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_dark_troll_summoner": 1,
+        "npc_dota_centaur_khan": 1,
+        "npc_dota_spider_range": 1,
+        "npc_dota_satyr_trickster": 2,
+        "npc_dota_frostbitten_gaint": 1
+      },
+      "creep_count_total": 6
+    },
+    {
+      "round": 100,
+      "name_token": "#ROUNDS_LastWaveorNot",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_nian": 1,
+        "npc_dota_granite_golem": 1,
+        "npc_dota_spider_range": 1,
+        "npc_dota_big_thunder_lizard": 1,
+        "npc_dota_roshling_big": 1,
+        "npc_dota_frostbitten_gaint": 1,
+        "npc_dota_ogreseal_big": 1,
+        "npc_dota_roshan": 1
+      },
+      "creep_count_total": 8
+    },
+    {
+      "round": 101,
+      "name_token": "#ROUNDS_GraniteSiege",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_rock_golem": 4,
+        "npc_dota_granite_golem": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 102,
+      "name_token": "#ROUNDS_BlackDragonAssault",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_drake": 4,
+        "npc_dota_black_dragon": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 103,
+      "name_token": "#ROUNDS_SiltbreakerLegion",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_siltbreaker_blue": 4,
+        "npc_dota_siltbreaker_red": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 104,
+      "name_token": "#ROUNDS_StoneTitans",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_granite_golem": 4,
+        "npc_dota_big_thunder_lizard": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 105,
+      "name_token": "#ROUNDS_RoshlingSwarm",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_roshling_small": 4,
+        "npc_dota_roshling_big": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 106,
+      "name_token": "#ROUNDS_DragonStorm",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_black_dragon": 4,
+        "npc_dota_frostbitten_gaint": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 107,
+      "name_token": "#ROUNDS_ProwlerVanguard",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_prowler_acolyte": 4,
+        "npc_dota_prowler_shaman": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 108,
+      "name_token": "#ROUNDS_OgreSealBattalion",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogreseal": 4,
+        "npc_dota_ogreseal_big": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 109,
+      "name_token": "#ROUNDS_FrostbittenArmy",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_frostbitten_mage": 4,
+        "npc_dota_frostbitten_gaint": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 110,
+      "name_token": "#ROUNDS_VenomousSpiders",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_spider_melee": 4,
+        "npc_dota_spider_range": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 111,
+      "name_token": "#ROUNDS_SatyrCult",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_satyr_soulstealer": 4,
+        "npc_dota_satyr_hellcaller": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 112,
+      "name_token": "#ROUNDS_CentaurRaid",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_centaur_outrunner": 4,
+        "npc_dota_centaur_khan": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 113,
+      "name_token": "#ROUNDS_WolfPack",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_giant_wolf": 4,
+        "npc_dota_alpha_wolf": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 114,
+      "name_token": "#ROUNDS_TricksterSwarm",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_satyr_trickster": 4,
+        "npc_dota_roshling_big": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 115,
+      "name_token": "#ROUNDS_OgreWarband",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_ogre_mauler": 4,
+        "npc_dota_ogre_warlord": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 116,
+      "name_token": "#ROUNDS_WildkinDruids",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_wildkin": 4,
+        "npc_dota_big_wildkin_sovuh": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 117,
+      "name_token": "#ROUNDS_TimberAmbush",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_timber_spider": 4,
+        "npc_dota_elf_wolf": 3
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 118,
+      "name_token": "#ROUNDS_ExplodingSwarm",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_explode_spider": 7
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 119,
+      "name_token": "#ROUNDS_ThunderTitans",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_big_thunder_lizard": 7
+      },
+      "creep_count_total": 7
+    },
+    {
+      "round": 120,
+      "name_token": "#ROUNDS_LastWave",
+      "type": "BASIC",
+      "creeps": {
+        "npc_dota_nian": 1,
+        "npc_dota_roshan": 1,
+        "npc_dota_black_dragon": 1,
+        "npc_dota_big_thunder_lizard": 1,
+        "npc_dota_granite_golem": 1,
+        "npc_dota_frostbitten_gaint": 1,
+        "npc_dota_siltbreaker_red": 1,
+        "npc_dota_ogreseal_big": 1
+      },
+      "creep_count_total": 8
+    }
+  ],
+  "unresolved_wave_units": []
+}

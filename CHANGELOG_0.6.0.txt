@@ -1,0 +1,20 @@
+Ancient Arena AI 0.6.1 LIVE
+===========================
+
+- Calibrated two duel-card text regions and icon slot geometry against the supplied 1920x1080 full-screen screenshot.
+- Cross-checked the slot layout with duel_info.xml / duel_info.css from source build 1a5b3bb.
+- Replaced whole-panel OCR with targeted OCR regions for profile rating, hero name, level, and gold.
+- Added fast pixel pre-filter for the two green confirm-bet buttons.
+- Added automatic screen watcher (about every 0.8 seconds) that analyzes each new betting panel once.
+- Added extraction of ability_slot_0..15, item_slot_0..8, innate, neutral item, and smoke/consumable crops.
+- Added contact sheets and analysis_manifest.json under captures/ for visual audit.
+- Kept manual scan and hotkey modes.
+- No probability/winner prediction is shown until ability/item icon identities and a validated duel model are available.
+
+Tested:
+- Python compileall passed.
+- Unit tests for betting/source database passed.
+- OCR against the supplied 1920x1080 screenshot recognized Undying (2720 rating, level 2, 862 gold) and Centaur Warrunner (1861 rating, level 2, 806 gold).
+- Visual slot extraction found 2 regular abilities per player, plus innate ability; 3 item/consumable icons for player A and 2 for player B.
+- Betting-panel pixel detector returned true on the supplied screenshot (green-region ratios approx. 0.74 and 0.76).
+- Windows-native execution and detection false-positive rate have not been independently verified.

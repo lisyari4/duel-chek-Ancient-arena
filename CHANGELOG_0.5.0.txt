@@ -1,0 +1,25 @@
+Ancient Arena AI 0.5.0 LIVE
+
+Added:
+- Screenshot capture of the primary monitor via mss.
+- OCR-based search for the two duelists' hero names in the supplied UI layout.
+- Best-effort extraction of profile rating, hero level, and gold.
+- A deliberately conservative preliminary rating-based edge estimate.
+- Screenshot import for offline testing and preview of analyzed captures.
+- Windows game-mode hotkeys: Ctrl+Shift+F8 to scan, Ctrl+Shift+F9 to reopen the main window.
+- Floating always-on-top result panel for in-game use.
+- Windows launcher now creates a local virtual environment and installs dependencies.
+
+Not yet implemented:
+- Recognition of ability and item icons.
+- Reading live bet pool and amounts from the game screen.
+- A calibrated predictive model trained on historical duel results.
+
+Accuracy note:
+- The 0.5.0 estimate is a low-confidence heuristic based mainly on visible profile rating.
+  It is not a calibrated win probability and does not analyze the complete builds.
+- OCR performance and coordinates need validation on a native-resolution screenshot from
+  the user's own Dota 2 display.
+
+- Removed misleading percentage output from the uncalibrated profile-rating heuristic.
+- Current build reports profile-rating comparison only; it does not claim a duel winner until build icons are recognized and a model is validated.

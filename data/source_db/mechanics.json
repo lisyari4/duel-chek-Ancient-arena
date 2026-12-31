@@ -1,0 +1,164 @@
+{
+  "source_build": "1a5b3bb",
+  "constants": {
+    "MAX_CREEP_HEALTH": 10000000,
+    "CREEP_HP_GROWTH_PER_ROUND": 1.14,
+    "CREEP_DAMAGE_GROWTH_PER_ROUND": 1.125,
+    "CREEP_DAMAGE_REDUCTION_PER_LATE_ROUND": 0,
+    "CREEP_BONUS_ATTACK_SPEED_PER_LATE_ROUND": 3,
+    "CREEP_BONUS_MOVE_SPEED_PER_LATE_ROUND": 2,
+    "MAX_CREEP_DAMAGE": 1800000000,
+    "GAME_DAMAGE_REDUCTION_ENABLED": false,
+    "PLAYER_INIT_SELECTION_ABILITIES_COUNT": 2,
+    "SSS_RELEARN_BOOK_COUNT": 3,
+    "LAST_DUEL_PREPARE_DURATION": 120,
+    "LAST_DUEL_GOLD": 15000,
+    "PLAYERS_PER_TEAM": 1,
+    "GAME_BETS_HISTORY_ENABLED": true
+  },
+  "difficulty_settings": {
+    "DEFAULT": {
+      "DIFFICULT": 4,
+      "BANNING_STATE_DURATION": 45,
+      "PICK_STATE_DURATION": 45,
+      "PLAYER_INIT_SMOKES": 3,
+      "PLAYER_INIT_REROLLS": 1,
+      "SSS_FIRST_ABILITY_COUNT": 1,
+      "PLAYER_INIT_LIFES": 2,
+      "CREEP_BONUS_ARMOR_PER_LATE_ROUND": 0.85,
+      "CREEP_BONUS_MAGIC_RESISTANCE_PER_LATE_ROUND": 1.25,
+      "ROUND_WHEN_LOSE_AEGIS": 70,
+      "ROUND_WHEN_CAN_SUMMON_CREEPS": 40,
+      "ROUND_WHEN_QUEUE_START": 40,
+      "FIRST_ABILITY_IS_GENERAL": 0,
+      "HAS_SKILLS_SELECT": 1,
+      "MULT_GOLD": 1,
+      "MULT_EXP": 1
+    },
+    "EASY": {
+      "BANNING_STATE_DURATION": 60,
+      "PICK_STATE_DURATION": 60,
+      "PLAYER_INIT_SMOKES": 3,
+      "PLAYER_INIT_REROLLS": 10,
+      "CREEP_BONUS_ARMOR_PER_LATE_ROUND": 0.7,
+      "CREEP_BONUS_MAGIC_RESISTANCE_PER_LATE_ROUND": 1
+    },
+    "MEDIUM": {
+      "BANNING_STATE_DURATION": 45,
+      "PICK_STATE_DURATION": 45,
+      "PLAYER_INIT_SMOKES": 3,
+      "PLAYER_INIT_REROLLS": 5,
+      "CREEP_BONUS_ARMOR_PER_LATE_ROUND": 0.85,
+      "CREEP_BONUS_MAGIC_RESISTANCE_PER_LATE_ROUND": 1.25
+    },
+    "HARD": {
+      "BANNING_STATE_DURATION": 30,
+      "PICK_STATE_DURATION": 30,
+      "PLAYER_INIT_SMOKES": 1,
+      "PLAYER_INIT_REROLLS": 0,
+      "CREEP_BONUS_ARMOR_PER_LATE_ROUND": 1,
+      "CREEP_BONUS_MAGIC_RESISTANCE_PER_LATE_ROUND": 1.5
+    }
+  },
+  "round_timing_seconds": {
+    "round_duration_by_type": {
+      "BASIC": 50,
+      "BOSS": 50,
+      "VOTING": 90
+    },
+    "prepare_duration_by_type": {
+      "BASIC": 20,
+      "BOSS": 20,
+      "VOTING": 20
+    }
+  },
+  "selection_milestones": {
+    "GIVE_ABILITY_SELECTION_ROUNDS": [
+      3,
+      6,
+      9
+    ],
+    "GIVE_SSS_RELEARN_BOOK_ROUNDS": [
+      60,
+      70,
+      80
+    ],
+    "GIVE_PARAGON_BOOK_ROUNDS": [
+      70
+    ]
+  },
+  "ability_selection": {
+    "initial_selection_count_per_player": 2,
+    "default_sss_first_ability_count": 1,
+    "normal_selection_candidate_count": 8,
+    "notes": [
+      "The Lua selection generator builds an eight-choice list for each random ability selection.",
+      "Actual options are filtered by bans, the player's current abilities, hero exceptions, and ability compatibility rules."
+    ]
+  },
+  "creep_scaling": {
+    "hp_formula": "floor(base_health * hp_growth_factor ** round_number), capped at max_creep_health",
+    "hp_growth_factor": 1.14,
+    "max_creep_health": 10000000,
+    "damage_formula": "floor(base_damage * damage_growth_factor ** effective_damage_round), capped at max_creep_damage",
+    "damage_growth_factor": 1.125,
+    "effective_damage_round": "the first round where the creep's uncapped HP reaches max_creep_health; damage growth freezes there",
+    "max_creep_damage": 1800000000,
+    "base_attack_time_multiplier_per_round": 1.062,
+    "late_round_attack_speed_bonus_per_round_after_50": 3,
+    "late_round_move_speed_bonus_per_round_after_50": 2,
+    "late_round_armor_bonus_per_round_after_50_by_difficulty": {
+      "DEFAULT": 0.85,
+      "EASY": 0.7,
+      "MEDIUM": 0.85,
+      "HARD": 1
+    },
+    "late_round_magic_resistance_bonus_per_round_after_50_by_difficulty": {
+      "DEFAULT": 1.25,
+      "EASY": 1,
+      "MEDIUM": 1.25,
+      "HARD": 1.5
+    },
+    "damage_reduction_enabled": false,
+    "damage_reduction_per_late_round": 0,
+    "spell_amplification_percent_per_round_after_round_1": 9,
+    "berserk": {
+      "stack_interval_seconds": 1,
+      "trigger": "round timer ends; modifier starts interval stacking",
+      "outgoing_damage_bonus_percent_per_stack": 15,
+      "attack_speed_bonus_per_stack": 5,
+      "minimum_move_speed_bonus_percent_of_base_per_stack": 5,
+      "cannot_miss_while_berserked": true,
+      "post_stack_damage_starts_after_stack_count": 60,
+      "post_stack_pure_damage_percent_max_hp_per_second_per_excess_stack": 0.5,
+      "post_stack_damage_bypasses_invulnerability": true,
+      "status_resistance_bonus": 25,
+      "status_resistance_bonus_from_round_70_for_special_bosses": true,
+      "attack_hit_debuff_duration_seconds": 12,
+      "attack_hit_debuff_armor_reduction_per_stack": 1
+    }
+  },
+  "betting": {
+    "initial_pool_formula": {
+      "base_constant": 152,
+      "per_active_team": 142,
+      "round_growth_factor": 1.024,
+      "formula": "(base_constant + per_active_team * active_team_count) * round_growth_factor ** (round_number - 1)"
+    },
+    "max_manual_bet_fraction_of_current_gold": 0.5,
+    "one_bet_per_player_per_round": true,
+    "betting_phase": "PREPARING",
+    "duelists_can_bet": false,
+    "free_bet_fraction_of_pool_per_active_duelist": 0.05,
+    "free_bet_adds_to_pool": true,
+    "winner_side_payout_share": "Each winning-side bet receives floor(final_pool * (its_stake / total_stake_on_winning_side)).",
+    "free_bet_extra_bonus_fraction_when_ratio_below_0_99": 0.2,
+    "last_duel_uses_normal_bet_payout": false,
+    "important": "This is not a simple fixed-odds sportsbook. Exact expected value depends on the evolving pool and the total winning-side stakes."
+  },
+  "limitations": [
+    "Values are extracted from the supplied source archive; they may differ from a newer live map build.",
+    "Some runtime values are produced by Dota engine APIs or external base-game KV files not included in this archive.",
+    "The archive contains game logic, not historical match outcomes or an already-trained PvP predictor."
+  ]
+}

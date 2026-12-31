@@ -1,0 +1,1406 @@
+
+
+<!DOCTYPE html>
+<html lang="ru" data-base-path="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="base-path" content="">
+    <meta name="csrf-token" content="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+    <meta name="description" content="Лента последних матчей Ancient Arena: результаты, герои, длительность и ссылки на детали игр.">
+                    <meta name="theme-color" content="#07080b">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="canonical" href="https://ancientarena.pro/history/p55">
+    <meta property="og:title" content="История матчей — Ancient Arena">
+    <meta property="og:description" content="Лента последних матчей Ancient Arena: результаты, герои, длительность и ссылки на детали игр.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ancient Arena">
+    <meta property="og:url" content="https://ancientarena.pro/history/p55">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="История матчей — Ancient Arena">
+    <meta name="twitter:description" content="Лента последних матчей Ancient Arena: результаты, герои, длительность и ссылки на детали игр.">
+    <title>История матчей — Ancient Arena</title>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Ancient Arena","url":"https://ancientarena.pro/","inLanguage":"ru"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ancient Arena","url":"https://ancientarena.pro/","logo":"https://ancientarena.pro/favicon.svg","sameAs":["https://discord.gg/AncientArena","https://t.me/AncientArenaRU"]}</script>
+    <!-- Fonts ship in the Vite bundle (assets/fonts/*.woff). Reaver for display,
+         Roboto for body — no Google CDN, no Inter. -->
+    <link rel="preconnect" href="https://avatars.steamstatic.com" crossorigin>
+    <link rel="stylesheet" href="/style.css?v=1789446530">
+    <link rel="stylesheet" href="/css/auth.css?v=1786401058">
+            <link rel="stylesheet" href="/public_build/assets/app-788c398c85.css">
+        <link rel="stylesheet" href="/css/topbar.css?v=1798518191">
+    <link rel="stylesheet" href="/css/pagehead.css?v=1798523105">
+    <link rel="stylesheet" href="/css/pages/history.css?v=1798519362" data-page="history">    
+    <!-- Глобальные маппинги локализации (heroes, abilities, items, ...)
+         вынесены во внешний кэшируемый JS — 30-дневный browser cache,
+         versioned by data mtime. Раньше ~54 KB JSON инлайнились в КАЖДУЮ
+         страницу; теперь после первой загрузки 0 байт по сети. -->
+    <script src="/api/mappings.js.php?v=1797298436"></script>
+    <script>window.aaMatchId=(function(R){function label(v){var s=String(v==null?"":v).trim();var m=/^98(\d)00(\d{7})$/.exec(s);if(m&&Object.prototype.hasOwnProperty.call(R,m[1])){return R[m[1]]+m[2];}return s;}function parse(v){var s=String(v==null?"":v).trim();if(/^\d+$/.test(s)){s=s.replace(/^0+/,"");return s||null;}var m=/^([A-Za-z]{2,8})-?(\d{7})$/.exec(s);if(!m){return null;}var c=m[1].toUpperCase();for(var d in R){if(Object.prototype.hasOwnProperty.call(R,d)&&R[d]===c){return "98"+d+"00"+m[2];}}return null;}function full(v){var s=String(v==null?"":v).trim();var l=label(s);return l===s?s:l+" · "+s;}return {label:label,parse:parse,full:full};})({"1":"EU"});</script>    <script>
+        // Current authenticated user (null if not logged in)
+        window.currentUser = null;
+    </script>
+    <style>
+        /* Minimal legacy glue — everything else moved into the Vite bundle.
+           These two rules keep the tab-pane switching mechanic working. */
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+        .tab-content-placeholder { padding: 2rem; text-align: center; color: var(--color-text-muted); font-style: italic; }
+        .loading-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 9999; }
+        .spinner { border: 5px solid var(--color-bg-surface-2); border-top: 5px solid var(--color-primary-500); border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body x-data>
+
+<div class="loading-overlay" id="loading-overlay" style="display:flex">
+    <div class="spinner"></div>
+</div>
+<script>
+(function() {
+    // [fix спиннера] Гасим ВСЕ .loading-overlay, а не только первый по id.
+    // Страницы профиля/героя/матча/спелла — полные шаблоны, рендерятся ВНУТРИ
+    // shell'а index.php, поэтому в DOM два #loading-overlay; getElementById брал
+    // только первый, второй (страницы) висел вечно. querySelectorAll гасит оба.
+    var overlays = document.querySelectorAll('.loading-overlay');
+    if (!overlays.length) return;
+    var hidden = false;
+
+    function hideOverlay() {
+        if (hidden) return;
+        hidden = true;
+        overlays.forEach(function(overlay) {
+            overlay.style.opacity = '0';
+            setTimeout(function() { overlay.style.display = 'none'; }, 300);
+        });
+    }
+
+    function isInViewport(el) {
+        var rect = el.getBoundingClientRect();
+        return rect.top < window.innerHeight && rect.bottom > 0 &&
+               rect.left < window.innerWidth && rect.right > 0;
+    }
+
+    function waitForImages(container) {
+        var images = container.querySelectorAll('img');
+        var promises = [];
+        images.forEach(function(img) {
+            if (!img.complete && isInViewport(img)) {
+                promises.push(new Promise(function(resolve) {
+                    img.addEventListener('load', resolve);
+                    img.addEventListener('error', resolve);
+                }));
+            }
+        });
+        return Promise.all(promises);
+    }
+
+    function onReady() {
+        var content = document.querySelector('.tab-pane.active') || document.querySelector('.container');
+        var imgWait = content ? waitForImages(content) : Promise.resolve();
+        // Hide as soon as the visible images settle, but never wait more than
+        // 2.5s on them — a slow or broken image must never pin the spinner.
+        Promise.race([
+            imgWait,
+            new Promise(function(resolve) { setTimeout(resolve, 2500); })
+        ]).then(hideOverlay);
+        setTimeout(hideOverlay, 5000); // hard backstop
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', onReady);
+    } else {
+        onReady();
+    }
+
+    // Disable if user clicked a tab (control transfers to tab_switcher)
+    window.addEventListener('switchTabStart', function() { hidden = true; });
+})();
+</script>
+
+<div class="aa-shell">
+        <header class="aa-header aa-bar2" role="banner">
+    <div class="aa-header__bar">
+        <!-- Brand — wordmark only, no glyph. Links to the matches feed. -->
+        <a href="/" class="aa-brand" aria-label="Ancient Arena — главная">
+            <span class="aa-brand__word">Ancient <strong>Arena</strong></span>
+        </a>
+
+        <!-- Primary nav: categories with hover-dropdowns (desktop) -->
+        <nav class="aa-nav" aria-label="Основная навигация">
+            <ul class="aa-nav__list">
+                                                            <li class="aa-nav__item aa-nav__item--dropdown" data-menu>
+                            <button type="button"
+                                    class="aa-nav__link aa-nav__link--trigger is-active"
+                                    aria-haspopup="true"
+                                    aria-expanded="false">
+                                <span>Матчи</span>
+                                <svg class="aa-nav__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+                            </button>
+                            <ul class="aa-nav__menu" role="menu">
+                                                                    <li role="none">
+                                        <a class="aa-nav__menu-link "
+                                           data-nav="live"
+                                                                                      href="/live"
+                                           role="menuitem"
+                                           onclick="event.preventDefault(); switchTab('live');">
+                                            <svg class="aa-nav__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><path d="M12 12h.01M8 8a6 6 0 0 0 0 8M16 8a6 6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>                                            <span class="aa-nav__menu-text">Идут сейчас<small>Матчи в прямом эфире</small></span>
+                                        </a>
+                                    </li>
+                                                                    <li role="none">
+                                        <a class="aa-nav__menu-link is-active"
+                                           data-nav="history"
+                                           aria-current="page"                                           href="/history"
+                                           role="menuitem"
+                                           onclick="event.preventDefault(); switchTab('history');">
+                                            <svg class="aa-nav__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>                                            <span class="aa-nav__menu-text">История матчей<small>Все сыгранные игры</small></span>
+                                        </a>
+                                    </li>
+                                                                    <li role="none">
+                                        <a class="aa-nav__menu-link "
+                                           data-nav="stats"
+                                                                                      href="/stats"
+                                           role="menuitem"
+                                           onclick="event.preventDefault(); switchTab('stats');">
+                                            <svg class="aa-nav__menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>                                            <span class="aa-nav__menu-text">Статистика<small>Рейтинг, герои и способности</small></span>
+                                        </a>
+                                    </li>
+                                                            </ul>
+                        </li>
+                                                                                <li class="aa-nav__item">
+                            <a class="aa-nav__link "
+                               data-nav="streams"
+                               href="/streams"
+                                                              onclick="event.preventDefault(); switchTab('streams');">
+                                Стримы                            </a>
+                        </li>
+                                                                                <li class="aa-nav__item">
+                            <a class="aa-nav__link "
+                               data-nav="news"
+                               href="/news"
+                                                              onclick="event.preventDefault(); switchTab('news');">
+                                Обновления                            </a>
+                        </li>
+                                                                                <li class="aa-nav__item">
+                            <a class="aa-nav__link "
+                               data-nav="donate"
+                               href="/shop"
+                                                              onclick="event.preventDefault(); switchTab('donate');">
+                                Магазин                            </a>
+                        </li>
+                                                                                <li class="aa-nav__item">
+                            <a class="aa-nav__link "
+                               data-nav="play"
+                               href="/play"
+                                                              onclick="event.preventDefault(); switchTab('play');">
+                                Играть                            </a>
+                        </li>
+                                                </ul>
+        </nav>
+
+        <!-- Правая группа: поиск игрока, соцсети, язык, вход или меню игрока -->
+        <div class="aa-header__actions">
+                        <div class="aa-topsearch" data-topsearch>
+                <button type="button" class="aa-topsearch__btn" data-topsearch-open aria-expanded="false" aria-controls="aa-topsearch-panel" aria-label="Найти игрока">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+                </button>
+                <div class="aa-topsearch__panel" id="aa-topsearch-panel">
+                    <div class="aa-psearch" data-psearch
+     data-url="/api/player_search.php"
+     data-t-empty="Никого не нашли"
+     data-t-hint="Ищем среди игроков, входивших на сайт. Нет в списке? Вставьте Steam ID или ссылку на профиль."
+     data-t-error="Поиск сейчас недоступен"
+     data-t-limit="Слишком много запросов, подождите минуту"
+     data-t-by-id="Профиль по Steam ID"
+     data-t-rating="рейтинг {n}">
+    <label class="sr-only" for="top-psearch">Найти игрока</label>
+    <div class="aa-psearch__field">
+        <svg class="aa-psearch__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="top-psearch" class="aa-psearch__input" type="search"
+               role="combobox" aria-autocomplete="list" aria-expanded="false"
+               aria-controls="top-psearch-list"
+               placeholder="Ник или Steam ID"
+               autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" maxlength="64">
+        <span class="aa-psearch__spin" aria-hidden="true"></span>
+    </div>
+    <ul class="aa-psearch__list" id="top-psearch-list" role="listbox"
+        aria-label="Найденные игроки" hidden></ul>
+    <p class="aa-psearch__note" role="status" aria-live="polite" hidden></p>
+</div>
+                </div>
+            </div>
+            <a class="aa-header__social" href="https://t.me/AncientArenaRU" target="_blank" rel="noreferrer noopener" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="m24.5867 4.7818c.2276-1.38-1.1543-2.4698-2.4432-1.9271l-20.261 8.5309c-1.413.5949-1.4852 2.6371.0011 3.2533 1.0997.4558 2.7825 1.1242 4.4703 1.6809 1.3843.4563 2.8936.8799 4.1027 1 .3311.3959.7475.7763 1.1707 1.1242.6481.533 1.4286 1.083 2.2343 1.6094 1.6133 1.054 3.4033 2.0626 4.6097 2.7181 1.442.783 3.1679-.1187 3.4272-1.6903l2.6884-16.2995zm-20.432 8.2182 17.919-7.5449-2.5091 15.2138c-1.183-.6435-2.8884-1.607-4.407-2.5992-.7682-.5022-1.4699-.9992-2.0252-1.456-.1979-.1627-.3652-.3106-.5046-.4433l4.6932-4.6935c.4627-.4627.4627-1.2129 0-1.6755-.4627-.4628-1.2129-.4628-1.6756 0l-5.1401 5.1399c-.8689-.111-2.0804-.4341-3.4096-.8721-1.0228-.3374-2.0513-.7205-2.941-1.0693" fill="currentColor"/>
+                </svg>
+            </a>
+            <a class="aa-header__social" href="https://discord.gg/AncientArena" target="_blank" rel="noreferrer noopener" aria-label="Discord">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                    <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z" fill="currentColor"/>
+                </svg>
+            </a>
+            <div class="aa-lang aa-nav__item--dropdown" data-menu>
+                <button type="button" class="aa-lang__btn" aria-haspopup="true" aria-expanded="false" aria-label="Язык: Русский">
+                    <span>RU</span>
+                    <svg class="aa-nav__chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+                </button>
+                <div class="aa-nav__menu aa-lang__menu">
+                                    <form method="post" action="/api/ajax_set_lang.php" onsubmit="this.redirect.value=location.pathname+location.search;">
+                        <input type="hidden" name="lang" value="ru">
+                        <input type="hidden" name="redirect" value="/history/p55">
+                        <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                        <button type="submit" class="aa-nav__menu-link aa-lang__opt is-active" aria-current="true" disabled>
+                            <b>RU</b><span>Русский</span>
+                        </button>
+                    </form>
+                                    <form method="post" action="/api/ajax_set_lang.php" onsubmit="this.redirect.value=location.pathname+location.search;">
+                        <input type="hidden" name="lang" value="en">
+                        <input type="hidden" name="redirect" value="/history/p55">
+                        <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                        <button type="submit" class="aa-nav__menu-link aa-lang__opt" >
+                            <b>EN</b><span>English</span>
+                        </button>
+                    </form>
+                                    <form method="post" action="/api/ajax_set_lang.php" onsubmit="this.redirect.value=location.pathname+location.search;">
+                        <input type="hidden" name="lang" value="zh">
+                        <input type="hidden" name="redirect" value="/history/p55">
+                        <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                        <button type="submit" class="aa-nav__menu-link aa-lang__opt" >
+                            <b>CN</b><span>中文</span>
+                        </button>
+                    </form>
+                                    <form method="post" action="/api/ajax_set_lang.php" onsubmit="this.redirect.value=location.pathname+location.search;">
+                        <input type="hidden" name="lang" value="es">
+                        <input type="hidden" name="redirect" value="/history/p55">
+                        <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                        <button type="submit" class="aa-nav__menu-link aa-lang__opt" >
+                            <b>ES</b><span>Español</span>
+                        </button>
+                    </form>
+                                </div>
+            </div>
+                            <a href="/api/auth_steam.php?action=login"
+                   class="aa-steam-cta"
+                   title="Войти через Steam">
+                    <span class="aa-steam-cta__label">Войти</span>
+                    <svg class="aa-steam-cta__icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <!-- Steam mark with proper hollow sub-paths: silhouette,
+                             ring around the inner orb (donut), and the small
+                             trigger-circle. Uses default fill-rule (nonzero)
+                             with the inner subpaths wound in reverse so they
+                             carve holes instead of overpainting. -->
+                        <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 12-5.373 12-12s-5.373-12-12-12zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.456-.397.957-1.497 1.41-2.454 1.012l-.001-.001zM18.55 8.911c0-1.665-1.354-3.018-3.02-3.018-1.667 0-3.02 1.353-3.02 3.018 0 1.665 1.354 3.018 3.02 3.018 1.667 0 3.02-1.353 3.02-3.018zm-5.284-.007c0-1.255 1.021-2.273 2.275-2.273 1.254 0 2.275 1.018 2.275 2.273 0 1.254-1.021 2.272-2.275 2.272-1.254 0-2.275-1.018-2.275-2.272z"/>
+                    </svg>
+                </a>
+                                    <button type="button"
+                    class="aa-hamburger"
+                    aria-label="Открыть меню"
+                    aria-controls="aa-drawer"
+                    :aria-expanded="$store.nav.mobileOpen.toString()"
+                    @click="$store.nav.toggle()">
+                <span class="aa-hamburger__icon"><span></span></span>
+            </button>
+        </div>
+    </div>
+</header>
+<script>
+/* ────────────────────────────────────────────────────────────────────────────
+ * Ступень шапки: СЧИТАЕМ, сколько места нужно содержимому, а не угадываем порог.
+ *
+ * До 2026-09-14 гамбургер включался жёстким @media (max-width: 900px), и на всей
+ * полосе 920–1400 px пункты меню налезали друг на друга и на переключатель языка
+ * (1366: чип «RU» лежал на слове «Играть»). Фиксированный порог тут в принципе не
+ * работает: ширина подписей зависит от языка (RU/EN/ES/ZH), а правая группа — от
+ * того, вошёл ли игрок (кнопка «Войти» уже виджета профиля с ником).
+ *
+ * Поэтому спускаемся по ступеням, пока содержимое не влезет в полосу:
+ *   wide → snug → tight → slim → mini → compact.
+ * На slim в шторку уезжают язык и соцсети (гамбургер уже виден), на mini — само
+ * меню, на compact — ещё и вход: в шапке остаются логотип с гамбургером.
+ * Расстояния ступеней живут в CSS (assets/css/components/shell.css, блок
+ * «Ступени шапки»), здесь только измерение.
+ *
+ * Пересчёт синхронный, внутри одного кадра: ступени перебираются и итоговая
+ * ставится до отрисовки, поэтому промежуточные состояния не мигают.
+ * ──────────────────────────────────────────────────────────────────────────── */
+(function () {
+    var header = document.querySelector('.aa-header');
+    if (!header) { return; }
+    var bar     = header.querySelector('.aa-header__bar');
+    var brand   = header.querySelector('.aa-brand');
+    var nav     = header.querySelector('.aa-nav');
+    var list    = header.querySelector('.aa-nav__list');
+    var actions = header.querySelector('.aa-header__actions');
+    if (!bar || !brand || !nav || !list || !actions) { return; }
+
+    var TIERS = ['wide', 'snug', 'tight', 'slim', 'mini'];
+
+    /* Сумма ширин самих пунктов: выпадающие списки внутри них на замер не влияют. */
+    function width(items, box) {
+        var g = parseFloat(getComputedStyle(box).columnGap) || 0, sum = 0, n = 0;
+        [].forEach.call(items, function (el) {
+            var st = getComputedStyle(el), w = el.getBoundingClientRect().width;
+            if (st.display === 'none' || st.position === 'fixed' || !w) { return; }
+            sum += w + (parseFloat(st.marginLeft) || 0) + (parseFloat(st.marginRight) || 0); n++;
+        });
+        return sum + Math.max(0, n - 1) * g;
+    }
+    function fits() {
+        var cs = getComputedStyle(bar);
+        var avail = bar.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var gap = parseFloat(cs.columnGap) || 0;
+        // Зазоров столько же, сколько промежутков между видимыми группами:
+        // логотип↔меню↔правая группа даёт два, а когда меню спрятано — один.
+        var navShown = getComputedStyle(nav).display !== 'none';
+        var need = brand.getBoundingClientRect().width
+                 + (navShown ? width(list.children, list) + gap : 0)
+                 + width(actions.children, actions)
+                 + gap + 1;
+        return need <= avail;
+    }
+
+    var busy = false;
+    function apply() {
+        if (busy) { return; }
+        busy = true;
+        var i = 0;
+        for (; i < TIERS.length; i++) {
+            header.setAttribute('data-fit', TIERS[i]);
+            if (fits()) { break; }
+        }
+        if (i === TIERS.length) { header.setAttribute('data-fit', 'compact'); }
+        busy = false;
+    }
+
+    apply();
+    if (window.ResizeObserver) {
+        new ResizeObserver(apply).observe(bar);
+    } else {
+        window.addEventListener('resize', apply);
+    }
+    // Шрифты Reaver/Roboto приезжают позже и меняют ширину подписей.
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(apply); }
+    window.addEventListener('load', apply);
+})();
+</script>
+
+<script>
+/* Высота шапки в --aa-head-h. Ею обрезается слой фонового арта (.aa-header::before,
+   assets/css/components/shell.css:69) — переменная нужна на КАЖДОЙ странице, поэтому
+   замер живёт здесь, а не рядом с полосой объявления. Самой полосы объявления больше
+   нет: снята 2026-09-22, подробности — в templates/play.tpl.php над лентой шагов. */
+(function () {
+    var head = document.querySelector('.aa-header__bar');
+    if (!head) { return; }
+    function fit() {
+        document.documentElement.style.setProperty('--aa-head-h', Math.round(head.getBoundingClientRect().height) + 'px');
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    window.addEventListener('load', fit);
+})();
+</script>
+
+<!-- Mobile drawer -->
+<div class="aa-drawer__backdrop"
+     :data-open="$store.nav.mobileOpen"
+     @click="$store.nav.close()"
+     aria-hidden="true"></div>
+<aside id="aa-drawer"
+       class="aa-drawer"
+       :data-open="$store.nav.mobileOpen"
+       role="dialog"
+       aria-modal="true"
+       aria-label="Мобильное меню"
+       x-trap.noscroll="$store.nav.mobileOpen"
+       @keydown.escape.window="$store.nav.close()">
+    <div class="aa-drawer__header">
+        <a href="/" class="aa-brand" @click="$store.nav.close()">
+            <span class="aa-brand__word">Ancient <strong>Arena</strong></span>
+        </a>
+        <div class="aa-drawer__header-right">
+                            <a href="/api/auth_steam.php?action=login" class="aa-btn aa-btn--primary aa-btn--sm">Войти</a>
+                        <button type="button"
+                    class="aa-btn aa-btn--ghost aa-btn--icon aa-btn--sm"
+                    aria-label="Закрыть меню"
+                    @click="$store.nav.close()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    <nav aria-label="Мобильная навигация">
+        <ul class="aa-drawer__list">
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="live"
+                       href="/live"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('live'); Alpine.store('nav').close();">
+                        Идут сейчас                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="history"
+                       href="/history"
+                       aria-current="page"                       @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('history'); Alpine.store('nav').close();">
+                        История матчей                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="stats"
+                       href="/stats"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('stats'); Alpine.store('nav').close();">
+                        Статистика                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="streams"
+                       href="/streams"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('streams'); Alpine.store('nav').close();">
+                        Стримы                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="news"
+                       href="/news"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('news'); Alpine.store('nav').close();">
+                        Обновления                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="donate"
+                       href="/shop"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('donate'); Alpine.store('nav').close();">
+                        Магазин                    </a>
+                </li>
+                            <li>
+                    <a class="aa-drawer__link"
+                       data-nav="play"
+                       href="/play"
+                                              @click="$store.nav.close()"
+                       onclick="event.preventDefault(); switchTab('play'); Alpine.store('nav').close();">
+                        Играть                    </a>
+                </li>
+                    </ul>
+    </nav>
+
+    
+    <!-- Drawer footer: language switch + socials (hidden from the top bar on
+         phones, so they must live here to stay reachable). -->
+    <div class="aa-drawer__footer">
+        <div class="aa-drawer__lang" role="group" aria-label="Язык">
+                            <form method="post" action="/api/ajax_set_lang.php" style="margin:0;" onsubmit="this.redirect.value=location.pathname+location.search;">
+                    <input type="hidden" name="lang" value="ru">
+                    <input type="hidden" name="redirect" value="/history/p55">
+                    <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                    <button type="submit" class="aa-drawer__lang-btn is-active" aria-current="true" disabled>
+                        RU                    </button>
+                </form>
+                            <form method="post" action="/api/ajax_set_lang.php" style="margin:0;" onsubmit="this.redirect.value=location.pathname+location.search;">
+                    <input type="hidden" name="lang" value="en">
+                    <input type="hidden" name="redirect" value="/history/p55">
+                    <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                    <button type="submit" class="aa-drawer__lang-btn" >
+                        EN                    </button>
+                </form>
+                            <form method="post" action="/api/ajax_set_lang.php" style="margin:0;" onsubmit="this.redirect.value=location.pathname+location.search;">
+                    <input type="hidden" name="lang" value="zh">
+                    <input type="hidden" name="redirect" value="/history/p55">
+                    <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                    <button type="submit" class="aa-drawer__lang-btn" >
+                        CN                    </button>
+                </form>
+                            <form method="post" action="/api/ajax_set_lang.php" style="margin:0;" onsubmit="this.redirect.value=location.pathname+location.search;">
+                    <input type="hidden" name="lang" value="es">
+                    <input type="hidden" name="redirect" value="/history/p55">
+                    <input type="hidden" name="csrf_token" value="55f4daa2a2a769bc998eb7b58df52288ed5e089eec3377150420ffc1508fe8ed">
+                    <button type="submit" class="aa-drawer__lang-btn" >
+                        ES                    </button>
+                </form>
+                    </div>
+        <div class="aa-drawer__socials">
+            <a class="aa-header__social" href="https://t.me/AncientArenaRU" target="_blank" rel="noreferrer noopener" aria-label="Telegram">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m24.5867 4.7818c.2276-1.38-1.1543-2.4698-2.4432-1.9271l-20.261 8.5309c-1.413.5949-1.4852 2.6371.0011 3.2533 1.0997.4558 2.7825 1.1242 4.4703 1.6809 1.3843.4563 2.8936.8799 4.1027 1 .3311.3959.7475.7763 1.1707 1.1242.6481.533 1.4286 1.083 2.2343 1.6094 1.6133 1.054 3.4033 2.0626 4.6097 2.7181 1.442.783 3.1679-.1187 3.4272-1.6903l2.6884-16.2995zm-20.432 8.2182 17.919-7.5449-2.5091 15.2138c-1.183-.6435-2.8884-1.607-4.407-2.5992-.7682-.5022-1.4699-.9992-2.0252-1.456-.1979-.1627-.3652-.3106-.5046-.4433l4.6932-4.6935c.4627-.4627.4627-1.2129 0-1.6755-.4627-.4628-1.2129-.4628-1.6756 0l-5.1401 5.1399c-.8689-.111-2.0804-.4341-3.4096-.8721-1.0228-.3374-2.0513-.7205-2.941-1.0693" fill="currentColor"/></svg>
+            </a>
+            <a class="aa-header__social" href="https://discord.gg/AncientArena" target="_blank" rel="noreferrer noopener" aria-label="Discord">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z" fill="currentColor"/></svg>
+            </a>
+        </div>
+    </div>
+</aside>
+
+            
+    <main class="aa-shell__main" id="main">
+    <div class="container">
+        <div class="tab-content">
+            <div id="tab-landing" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-how_to_play" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-meta" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-history" class="tab-pane active">
+                                    
+<div class="hs-page">
+<header class="aa-pagehead">
+    <h1 class="aa-pagehead__title">История матчей</h1>
+</header>
+
+<div class="aa-history" data-path="/history/p55" data-season="10" data-base="/history" data-api="/api/" data-fail="Не удалось загрузить. Попробуйте ещё раз.">
+    <form id="wave-filter-form" class="aa-filters" method="GET" action="/history" role="search">
+        <input type="hidden" name="tab" value="history">
+        <input type="hidden" name="sort" value="end_date">
+                <input type="hidden" name="dir" value="desc">
+
+        <div class="aa-field">
+            <label class="aa-field__label" for="season_id">Сезон</label>
+                    <details class="aa-select-picker" data-aa-dropdown>
+            <input type="hidden" name="season_id" value="10" id="season_id">
+            <summary class="aa-select-picker__trigger">
+                                <span class="aa-select-picker__value" data-aa-current>Season 4</span>
+                <svg class="aa-select-picker__chevron" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </summary>
+            <nav class="aa-select-picker__menu" aria-label="Выбор сезона">
+                                    <button type="button"
+                            class="aa-select-picker__option"
+                            data-aa-value="0">
+                        Все сезоны                    </button>
+                                    <button type="button"
+                            class="aa-select-picker__option is-active"
+                            data-aa-value="10">
+                        Season 4                    </button>
+                                    <button type="button"
+                            class="aa-select-picker__option"
+                            data-aa-value="9">
+                        Season 3                    </button>
+                                    <button type="button"
+                            class="aa-select-picker__option"
+                            data-aa-value="8">
+                        Season 2                    </button>
+                                    <button type="button"
+                            class="aa-select-picker__option"
+                            data-aa-value="7">
+                        Season 1                    </button>
+                            </nav>
+        </details>
+                </div>
+
+        <div class="aa-field">
+            <label class="aa-field__label" for="min_wave_input">Волн не менее</label>
+            <input id="min_wave_input"
+                   class="aa-input"
+                   type="number"
+                   name="min_wave"
+                   value="1"
+                   min="1"
+                   max="999"
+                   inputmode="numeric"
+                   placeholder="1">
+        </div>
+
+        <div class="aa-field">
+            <label class="aa-field__label" for="min_avg_rating_input">Средний рейтинг</label>
+            <input id="min_avg_rating_input"
+                   class="aa-input"
+                   type="number"
+                   name="min_avg_rating"
+                   value="0"
+                   min="0"
+                   max="99999"
+                   inputmode="numeric"
+                   placeholder="0">
+        </div>
+
+                <noscript>
+        <div class="aa-filters__actions">
+            <button type="submit" class="aa-btn aa-btn--primary">
+                Применить            </button>
+        </div>
+        </noscript>
+        <div class="hf" data-max="6"
+     data-t="{&quot;hero&quot;:&quot;герой&quot;,&quot;ability&quot;:&quot;способность&quot;,&quot;item&quot;:&quot;предмет&quot;,&quot;player&quot;:&quot;игрок&quot;,&quot;none&quot;:&quot;Ничего не нашлось&quot;,&quot;remove&quot;:&quot;Убрать&quot;}">
+    <label class="aa-field__label" for="hf_input">Найти игру</label>
+    <div class="hf-box">
+        <div class="hf-field">
+                        <input id="hf_input" class="hf-input" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="hf_list"
+                   placeholder="Герой, способность, предмет или игрок">
+        </div>
+        <ul class="hf-list" id="hf_list" role="listbox" aria-label="Найти игру" hidden></ul>
+        <p class="hf-none" role="status" hidden></p>
+    </div>
+    <div class="hf-modes">
+                    </div>
+</div>
+    </form>
+
+    <!--CSS:/css/pages/history.css?v=1798519362:history-->    <link rel="stylesheet" href="/css/pages/history_search.css?v=1798519362">
+
+    <div class="hs-results">
+                <div class="hs-wrap">
+                <table class="aa-tbl hs-tbl" data-sort="end_date" data-dir="desc">
+        <thead>
+            <tr>
+                <th scope="col" class="hs-c-lobby" title="Средний рейтинг лобби до матча и сила матча">Лобби</th><th scope="col" class="hs-c-win is-left is-sort"><button type="button" onclick="sortTable('winner_steamid', event);">Победитель</button></th><th scope="col" class="hs-c-ab is-left">Способности</th><th scope="col" class="hs-c-items is-left">Предметы</th><th scope="col" class="hs-c-kd">K/D</th><th scope="col" class="hs-c-rate">Рейтинг</th><th scope="col" class="hs-c-wave is-sort" title="Волн Пройдено"><button type="button" onclick="sortTable('last_wave', event);">Волна</button></th><th scope="col" class="hs-c-dur is-sort"><button type="button" onclick="sortTable('duration', event);">Длительность</button></th><th scope="col" class="hs-c-duel is-sort" title="Режим Дуэли"><button type="button" onclick="sortTable('last_duel_activated', event);">Дуэль</button></th><th scope="col" class="hs-c-id is-sort" title="ID Матча"><button type="button" onclick="sortTable('match_id', event);">Матч</button></th><th scope="col" class="hs-c-date is-sort" aria-sort="descending"><button type="button" onclick="sortTable('end_date', event);">Дата<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button></th>                <th scope="col" class="hs-c-open" aria-label="Подробнее о матче"></th>
+            </tr>
+        </thead>
+        <tbody>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv2" title="Средний рейтинг лобби: 3228
+Сила: 28%
+выше было 6794 из 22828 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s2" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 9.8 7.67"/><circle class="aa-gauge__dot" cx="9.8" cy="7.67" r="2.6"/></svg><span class="aa-lobby__num">3228</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024852" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/undying" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/undying.webp" alt="Undying" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/64180936" title="Xoro">Xoro</a></div>
+                            <div class="hs-win__name">Undying</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/troll_warlord_battle_trance" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/troll_warlord_battle_trance.webp" alt="Battle Trance" title="Battle Trance" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/axe_counter_helix" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_counter_helix.webp" alt="Counter Helix" title="Counter Helix" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/phantom_assassin_blur_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/phantom_assassin_blur.webp" alt="Blur" title="Blur" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/undying_flesh_golem_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/undying_flesh_golem.webp" alt="Flesh Golem" title="Flesh Golem" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/life_stealer_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/life_stealer_rage.webp" alt="Rage" title="Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/zuus_lightning_bolt_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/zuus_lightning_bolt.webp" alt="Lightning Bolt" title="Lightning Bolt" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hand_of_midas_custom.webp" alt="Hand of Midas" title="Hand of Midas" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hydras_breath.webp" alt="Hydras Breath" title="Hydras Breath" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">7/12</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+39</span></td>
+                                <td class="hs-c-wave" data-label="Волна">68</td>
+                                <td class="hs-c-dur" data-label="Длительность">64:41</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024852">EU0024852</a></td>
+                                <td class="hs-c-date">27.12.26 05:12<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024852" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv2" title="Средний рейтинг лобби: 3242
+Сила: 29%
+выше было 6518 из 22827 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s2" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 10.19 7.36"/><circle class="aa-gauge__dot" cx="10.19" cy="7.36" r="2.6"/></svg><span class="aa-lobby__num">3242</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024851" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/tidehunter" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/tidehunter.webp" alt="Tidehunter" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/183752085" title="GIGABIT">GIGABIT</a></div>
+                            <div class="hs-win__name">Tidehunter</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/alchemist_chemical_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/alchemist_chemical_rage.webp" alt="Chemical Rage" title="Chemical Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tidehunter_anchor_smash_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tidehunter_anchor_smash.webp" alt="Anchor Smash" title="Anchor Smash" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ursa_enrage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ursa_enrage.webp" alt="Enrage" title="Enrage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/doom_bringer_infernal_blade" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/doom_bringer_infernal_blade.webp" alt="Infernal Blade" title="Infernal Blade" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/axe_culling_blade_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_culling_blade.webp" alt="Culling Blade" title="Culling Blade" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/drow_ranger_frost_arrows" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/drow_ranger_frost_arrows.webp" alt="Frost Arrows" title="Frost Arrows" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_black_king_bar.webp" alt="Black King Bar" title="Black King Bar" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_basher.webp" alt="Skull Basher" title="Skull Basher" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">8/11</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+64</span></td>
+                                <td class="hs-c-wave" data-label="Волна">68</td>
+                                <td class="hs-c-dur" data-label="Длительность">67:07</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024851">EU0024851</a></td>
+                                <td class="hs-c-date">27.12.26 05:06<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024851" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv6 aa-lobby--custom" title="Средний рейтинг лобби: 5513
+Сила: 98%
+выше было 8 из 22826 матчей сезона Season 4
+Кастомные настройки:
+  Баны героев 4
+  Баны способностей 4
+  Раунд потери Aegis 80
+  Раунд вызова крипов 70
+  Бонус брони за раунд 0.85
+  Бонус маг. сопр. за раунд 1.25"><svg class="aa-gauge aa-gauge--s6" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 35.97 19"/><circle class="aa-gauge__dot" cx="35.97" cy="19" r="2.6"/></svg><span class="aa-lobby__num">5513</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024844" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/chaos_knight" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/chaos_knight.webp" alt="Chaos Knight" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><span class="aa-ugroup aa-ugroup--legendary_supporter aa-ugroup--sm" title="Legendary Supporter"><img src="/images/groups/legendary_supporter.svg" alt="Legendary Supporter" width="16" height="16" loading="lazy" decoding="async"></span><a href="/player/1284340294" title="Уважаемый">Уважаемый</a></div>
+                            <div class="hs-win__name">Chaos Knight</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/huskar_burning_spear" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/huskar_burning_spear.webp" alt="Burning Spear" title="Burning Spear" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/shadow_demon_demonic_purge" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/shadow_demon_demonic_purge.webp" alt="Demonic Purge" title="Demonic Purge" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/chaos_knight_chaos_bolt" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/chaos_knight_chaos_bolt.webp" alt="Chaos Bolt" title="Chaos Bolt" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/life_stealer_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/life_stealer_rage.webp" alt="Rage" title="Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/sniper_take_aim_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/sniper_take_aim.webp" alt="Take Aim" title="Take Aim" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/alchemist_corrosive_weaponry" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/alchemist_corrosive_weaponry.webp" alt="Corrosive Weaponry" title="Corrosive Weaponry" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/skeleton_king_reincarnation" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/skeleton_king_reincarnation.webp" alt="Reincarnation" title="Reincarnation" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hex_aoe.webp" alt="Hex Aoe" title="Hex Aoe" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_sphere.webp" alt="Linken&#039;s Sphere" title="Linken&#039;s Sphere" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_torture_pipe_2_datadriven.webp" alt="Torture Pipe 2" title="Torture Pipe 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_abyssal_blade.webp" alt="Abyssal Blade" title="Abyssal Blade" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_black_king_bar.webp" alt="Black King Bar" title="Black King Bar" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">19/9</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+88</span></td>
+                                <td class="hs-c-wave" data-label="Волна">103</td>
+                                <td class="hs-c-dur" data-label="Длительность">137:34</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024844">EU0024844</a></td>
+                                <td class="hs-c-date">27.12.26 04:42<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024844" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2878
+Сила: 6%
+выше было 17655 из 22825 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.28 17"/><circle class="aa-gauge__dot" cx="4.28" cy="17" r="2.6"/></svg><span class="aa-lobby__num">2878</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024850" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/medusa" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/medusa.webp" alt="Medusa" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1174462566" title="AXAXAXAXAXAXAAха">AXAXAXAXAXAXAAха</a></div>
+                            <div class="hs-win__name">Medusa</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/faceless_void_time_lock_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/faceless_void_time_lock.webp" alt="Time Lock" title="Time Lock" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/medusa_split_shot" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/medusa_split_shot.webp" alt="Split Shot" title="Split Shot" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/sandking_burrowstrike" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/sandking_burrowstrike.webp" alt="Burrowstrike" title="Burrowstrike" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/doom_bringer_infernal_blade" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/doom_bringer_infernal_blade.webp" alt="Infernal Blade" title="Infernal Blade" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/riki_backstab_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/riki_backstab.webp" alt="Backstab" title="Backstab" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/wisp_overcharge_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/wisp_overcharge.webp" alt="Overcharge" title="Overcharge" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_disperser_custom.webp" alt="Disperser" title="Disperser" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_black_king_bar.webp" alt="Black King Bar" title="Black King Bar" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_halberd_aoe.webp" alt="Halberd Aoe" title="Halberd Aoe" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_ranged_cleave_3.webp" alt="Ranged Cleave 3" title="Ranged Cleave 3" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">10/9</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+5</span></td>
+                                <td class="hs-c-wave" data-label="Волна">74</td>
+                                <td class="hs-c-dur" data-label="Длительность">74:37</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024850">EU0024850</a></td>
+                                <td class="hs-c-date">27.12.26 04:37<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024850" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2930
+Сила: 8%
+выше было 16253 из 22824 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.5 16.02"/><circle class="aa-gauge__dot" cx="4.5" cy="16.02" r="2.6"/></svg><span class="aa-lobby__num">2930</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024849" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/vengefulspirit" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/vengefulspirit.webp" alt="Vengeful Spirit" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1042353004" title="1122">1122</a></div>
+                            <div class="hs-win__name">Vengeful Spirit</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/underlord_atrophy_aura_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/abyssal_underlord_atrophy_aura.webp" alt="Atrophy Aura" title="Atrophy Aura" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/spectre_desolate_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/spectre_desolate.webp" alt="Desolate" title="Desolate" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/vengefulspirit_magic_missile_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/vengefulspirit_magic_missile.webp" alt="Magic Missile" title="Magic Missile" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/vengefulspirit_command_aura" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/vengefulspirit_command_aura.webp" alt="Vengeance Aura" title="Vengeance Aura" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/vengefulspirit_wave_of_terror" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/vengefulspirit_wave_of_terror.webp" alt="Wave of Terror" title="Wave of Terror" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/drow_ranger_marksmanship_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/drow_ranger_marksmanship.webp" alt="Marksmanship" title="Marksmanship" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_2.webp" alt="Battle Fury II" title="Battle Fury II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_ranged_cleave_3.webp" alt="Ranged Cleave 3" title="Ranged Cleave 3" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">16/5</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+69</span></td>
+                                <td class="hs-c-wave" data-label="Волна">69</td>
+                                <td class="hs-c-dur" data-label="Длительность">60:09</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024849">EU0024849</a></td>
+                                <td class="hs-c-date">27.12.26 04:02<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024849" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2684
+Сила: 2%
+выше было 21024 из 22823 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.03 19"/><circle class="aa-gauge__dot" cx="4.03" cy="19" r="2.6"/></svg><span class="aa-lobby__num">2684</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024848" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/chaos_knight" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/chaos_knight.webp" alt="Chaos Knight" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1516562198" title="twitch.tv/swoumpik">twitch.tv/swoumpik</a></div>
+                            <div class="hs-win__name">Chaos Knight</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/mars_bulwark" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/mars_bulwark.webp" alt="Bulwark" title="Bulwark" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/chaos_knight_chaos_bolt" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/chaos_knight_chaos_bolt.webp" alt="Chaos Bolt" title="Chaos Bolt" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/shredder_reactive_armor" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/shredder_reactive_armor.webp" alt="Reactive Armor" title="Reactive Armor" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/chaos_knight_chaos_strike" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/chaos_knight_chaos_strike.webp" alt="Chaos Strike" title="Chaos Strike" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bloodseeker_bloodrage_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bloodseeker_bloodrage.webp" alt="Bloodrage" title="Bloodrage" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_abyssal_blade.webp" alt="Abyssal Blade" title="Abyssal Blade" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_black_king_bar.webp" alt="Black King Bar" title="Black King Bar" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">15/6</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+33</span></td>
+                                <td class="hs-c-wave" data-label="Волна">74</td>
+                                <td class="hs-c-dur" data-label="Длительность">63:52</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024848">EU0024848</a></td>
+                                <td class="hs-c-date">27.12.26 03:50<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024848" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv2" title="Средний рейтинг лобби: 3290
+Сила: 32%
+выше было 5579 из 22822 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s2" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 11.43 6.49"/><circle class="aa-gauge__dot" cx="11.43" cy="6.49" r="2.6"/></svg><span class="aa-lobby__num">3290</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024847" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/venomancer" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/venomancer.webp" alt="Venomancer" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1066905212" title="3Pac">3Pac</a></div>
+                            <div class="hs-win__name">Venomancer</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/zuus_lightning_bolt_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/zuus_lightning_bolt.webp" alt="Lightning Bolt" title="Lightning Bolt" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/venomancer_noxious_plague_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/venomancer_noxious_plague.webp" alt="Venomancer Noxious Plague" title="Venomancer Noxious Plague" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/puck_phase_shift" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/puck_phase_shift.webp" alt="Phase Shift" title="Phase Shift" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/dark_willow_shadow_realm" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/dark_willow_shadow_realm.webp" alt="Shadow Realm" title="Shadow Realm" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tusk_snowball" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tusk_snowball.webp" alt="Snowball" title="Snowball" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/lion_impale" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/lion_impale.webp" alt="Earth Spike" title="Earth Spike" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/huskar_inner_fire_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/huskar_inner_fire.webp" alt="Inner Fire" title="Inner Fire" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_crellas_crozier.png" alt="Crellas Crozier" title="Crellas Crozier" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_wind_waker.webp" alt="Wind Waker" title="Wind Waker" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_aeon_disk_lua.webp" alt="Aeon Disk" title="Aeon Disk" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">12/12</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+32</span></td>
+                                <td class="hs-c-wave" data-label="Волна">73</td>
+                                <td class="hs-c-dur" data-label="Длительность">65:01</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024847">EU0024847</a></td>
+                                <td class="hs-c-date">27.12.26 03:48<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024847" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 3097
+Сила: 19%
+выше было 10216 из 22821 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 6.77 11.01"/><circle class="aa-gauge__dot" cx="6.77" cy="11.01" r="2.6"/></svg><span class="aa-lobby__num">3097</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024842" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/bex" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/bex.webp" alt="Bex &amp; Bogg" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><span class="aa-ugroup aa-ugroup--vip aa-ugroup--sm" title="VIP"><img src="/images/groups/vip.svg" alt="VIP" width="16" height="16" loading="lazy" decoding="async"></span><a href="/player/99225346" title="M0rRigan🗿">M0rRigan🗿</a></div>
+                            <div class="hs-win__name">Bex &amp; Bogg</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/zuus_lightning_bolt_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/zuus_lightning_bolt.webp" alt="Lightning Bolt" title="Lightning Bolt" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/lion_finger_of_death_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/lion_finger_of_death.webp" alt="Finger Of Death" title="Finger Of Death" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ogre_magi_multicast_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ogre_magi_multicast.webp" alt="Multicast" title="Multicast" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/terrorblade_reflection_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/terrorblade_reflection.webp" alt="Reflection" title="Reflection" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/enchantress_untouchable" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/enchantress_untouchable.webp" alt="Untouchable" title="Untouchable" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/puck_phase_shift" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/puck_phase_shift.webp" alt="Phase Shift" title="Phase Shift" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tusk_snowball" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tusk_snowball.webp" alt="Snowball" title="Snowball" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_gleipnir_magic_custom.webp" alt="Gleipnir" title="Gleipnir" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_ghost_custom.webp" alt="Ghost Scepter" title="Ghost Scepter" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_wind_waker.webp" alt="Wind Waker" title="Wind Waker" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_aeon_disk_lua.webp" alt="Aeon Disk" title="Aeon Disk" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">18/7</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+20</span></td>
+                                <td class="hs-c-wave" data-label="Волна">79</td>
+                                <td class="hs-c-dur" data-label="Длительность">67:15</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024842">EU0024842</a></td>
+                                <td class="hs-c-date">27.12.26 03:17<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024842" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2708
+Сила: 2%
+выше было 20740 из 22820 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.03 19"/><circle class="aa-gauge__dot" cx="4.03" cy="19" r="2.6"/></svg><span class="aa-lobby__num">2708</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024845" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/tidehunter" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/tidehunter.webp" alt="Tidehunter" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/188776372" title="Guess Who’s Back">Guess Who’s Back</a></div>
+                            <div class="hs-win__name">Tidehunter</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/bloodseeker_bloodrage_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bloodseeker_bloodrage.webp" alt="Bloodrage" title="Bloodrage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/slardar_bash" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/slardar_bash.webp" alt="Bash" title="Bash" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tidehunter_anchor_smash_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tidehunter_anchor_smash.webp" alt="Anchor Smash" title="Anchor Smash" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tidehunter_ravage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tidehunter_ravage.webp" alt="Ravage" title="Ravage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/faceless_void_chronosphere" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/faceless_void_chronosphere.webp" alt="Chronosphere" title="Chronosphere" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/sandking_sand_storm" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/sandking_sand_storm.webp" alt="Sand Storm" title="Sand Storm" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_disperser_custom.webp" alt="Disperser" title="Disperser" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodthorn.webp" alt="Bloodthorn" title="Bloodthorn" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">12/5</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+25</span></td>
+                                <td class="hs-c-wave" data-label="Волна">62</td>
+                                <td class="hs-c-dur" data-label="Длительность">47:30</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024845">EU0024845</a></td>
+                                <td class="hs-c-date">27.12.26 03:11<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024845" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2927
+Сила: 8%
+выше было 16329 из 22819 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.5 16.02"/><circle class="aa-gauge__dot" cx="4.5" cy="16.02" r="2.6"/></svg><span class="aa-lobby__num">2927</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024841" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/luna" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/luna.webp" alt="Luna" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1405865569" title="16 дней до дурки">16 дней до дурки</a></div>
+                            <div class="hs-win__name">Luna</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/drow_ranger_marksmanship_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/drow_ranger_marksmanship.webp" alt="Marksmanship" title="Marksmanship" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/luna_lunar_orbit" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/luna_lunar_orbit.webp" alt="Lunar Orbit" title="Lunar Orbit" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/luna_lucent_beam_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/luna_lucent_beam.webp" alt="Lucent Beam" title="Lucent Beam" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/life_stealer_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/life_stealer_rage.webp" alt="Rage" title="Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/medusa_split_shot" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/medusa_split_shot.webp" alt="Split Shot" title="Split Shot" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/phantom_assassin_coup_de_grace" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/phantom_assassin_coup_de_grace.webp" alt="Coup de Grace" title="Coup de Grace" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_blade_mail.webp" alt="Blade Mail" title="Blade Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hydras_breath.webp" alt="Hydras Breath" title="Hydras Breath" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_ranged_cleave_3.webp" alt="Ranged Cleave 3" title="Ranged Cleave 3" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">15/2</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+63</span></td>
+                                <td class="hs-c-wave" data-label="Волна">63</td>
+                                <td class="hs-c-dur" data-label="Длительность">51:52</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024841">EU0024841</a></td>
+                                <td class="hs-c-date">27.12.26 02:51<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024841" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv3" title="Средний рейтинг лобби: 3479
+Сила: 45%
+выше было 2868 из 22818 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s3" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 17.5 4.2"/><circle class="aa-gauge__dot" cx="17.5" cy="4.2" r="2.6"/></svg><span class="aa-lobby__num">3479</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024835" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/venomancer" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/venomancer.webp" alt="Venomancer" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/91866953" title="医者watson">医者watson</a></div>
+                            <div class="hs-win__name">Venomancer</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/leshrac_pulse_nova" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/leshrac_pulse_nova.webp" alt="Pulse Nova" title="Pulse Nova" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/venomancer_noxious_plague_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/venomancer_noxious_plague.webp" alt="Venomancer Noxious Plague" title="Venomancer Noxious Plague" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/venomancer_poison_nova_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/venomancer_poison_nova.webp" alt="Poison Nova" title="Poison Nova" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/skeleton_king_reincarnation" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/skeleton_king_reincarnation.webp" alt="Reincarnation" title="Reincarnation" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bloodseeker_thirst" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bloodseeker_thirst.webp" alt="Thirst" title="Thirst" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/enigma_midnight_pulse_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/enigma_midnight_pulse.webp" alt="Midnight Pulse" title="Midnight Pulse" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_ghost_custom.webp" alt="Ghost Scepter" title="Ghost Scepter" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_gleipnir_magic_custom.webp" alt="Gleipnir" title="Gleipnir" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_wind_waker.webp" alt="Wind Waker" title="Wind Waker" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">9/15</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+27</span></td>
+                                <td class="hs-c-wave" data-label="Волна">91</td>
+                                <td class="hs-c-dur" data-label="Длительность">92:09</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024835">EU0024835</a></td>
+                                <td class="hs-c-date">27.12.26 02:48<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024835" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 3048
+Сила: 16%
+выше было 11774 из 22817 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 5.98 12.29"/><circle class="aa-gauge__dot" cx="5.98" cy="12.29" r="2.6"/></svg><span class="aa-lobby__num">3048</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024839" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/meepo" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/meepo.webp" alt="Meepo" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/1029133245" title="Ubarino">Ubarino</a></div>
+                            <div class="hs-win__name">Meepo</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/sandking_burrowstrike" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/sandking_burrowstrike.webp" alt="Burrowstrike" title="Burrowstrike" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/shadow_fiend_requiem_of_souls_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/nevermore_requiem.webp" alt="Requiem of Souls" title="Requiem of Souls" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ursa_enrage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ursa_enrage.webp" alt="Enrage" title="Enrage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/axe_counter_helix" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_counter_helix.webp" alt="Counter Helix" title="Counter Helix" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bristleback_quill_spray" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bristleback_quill_spray.webp" alt="Quill Spray" title="Quill Spray" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/spectre_dispersion_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/spectre_dispersion.webp" alt="Dispersion" title="Dispersion" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/centaur_return" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/centaur_return.webp" alt="Return" title="Return" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hand_of_midas_custom.webp" alt="Hand of Midas" title="Hand of Midas" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_blade_mail.webp" alt="Blade Mail" title="Blade Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_ghost_custom.webp" alt="Ghost Scepter" title="Ghost Scepter" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">20/4</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+14</span></td>
+                                <td class="hs-c-wave" data-label="Волна">73</td>
+                                <td class="hs-c-dur" data-label="Длительность">55:35</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024839">EU0024839</a></td>
+                                <td class="hs-c-date">27.12.26 02:31<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024839" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv4" title="Средний рейтинг лобби: 3814
+Сила: 66%
+выше было 754 из 22816 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s4" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 27.71 5.98"/><circle class="aa-gauge__dot" cx="27.71" cy="5.98" r="2.6"/></svg><span class="aa-lobby__num">3814</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024838" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/bristleback" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/bristleback.webp" alt="Bristleback" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/105332856" title="don4ik">don4ik</a></div>
+                            <div class="hs-win__name">Bristleback</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/omniknight_martyr" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/omniknight_repel.webp" alt="Martyr" title="Martyr" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bristleback_quill_spray" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bristleback_quill_spray.webp" alt="Quill Spray" title="Quill Spray" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/rubick_spell_steal_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/rubick_spell_steal.webp" alt="Spell Steal" title="Spell Steal" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/phantom_assassin_blur_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/phantom_assassin_blur.webp" alt="Blur" title="Blur" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tusk_snowball" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tusk_snowball.webp" alt="Snowball" title="Snowball" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bristleback_viscous_nasal_goo_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bristleback_viscous_nasal_goo.webp" alt="Viscous Nasal Goo" title="Viscous Nasal Goo" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tiny_grow" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tiny_grow.webp" alt="Grow" title="Grow" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/item_crellas_crozier.png" alt="Crellas Crozier" title="Crellas Crozier" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_gleipnir_magic_custom.webp" alt="Gleipnir" title="Gleipnir" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_blade_mail.webp" alt="Blade Mail" title="Blade Mail" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">20/3</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+27</span></td>
+                                <td class="hs-c-wave" data-label="Волна">79</td>
+                                <td class="hs-c-dur" data-label="Длительность">60:12</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024838">EU0024838</a></td>
+                                <td class="hs-c-date">27.12.26 02:30<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024838" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 3068
+Сила: 17%
+выше было 11106 из 22815 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 6.23 11.86"/><circle class="aa-gauge__dot" cx="6.23" cy="11.86" r="2.6"/></svg><span class="aa-lobby__num">3068</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024836" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/troll_warlord" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/troll_warlord.webp" alt="Troll Warlord" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/118887956" title="Ковёр">Ковёр</a></div>
+                            <div class="hs-win__name">Troll Warlord</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/huskar_inner_fire_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/huskar_inner_fire.webp" alt="Inner Fire" title="Inner Fire" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/primal_beast_uproar" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/primal_beast_uproar.webp" alt="Uproar" title="Uproar" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/alchemist_chemical_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/alchemist_chemical_rage.webp" alt="Chemical Rage" title="Chemical Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/elder_titan_natural_order" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/elder_titan_natural_order.webp" alt="Natural Order" title="Natural Order" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/undying_flesh_golem_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/undying_flesh_golem.webp" alt="Flesh Golem" title="Flesh Golem" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/death_prophet_spirit_siphon" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/death_prophet_spirit_siphon.webp" alt="Spirit Siphon" title="Spirit Siphon" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hydras_breath.webp" alt="Hydras Breath" title="Hydras Breath" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_king_bar.webp" alt="Monkey King Bar" title="Monkey King Bar" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">15/2</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+40</span></td>
+                                <td class="hs-c-wave" data-label="Волна">67</td>
+                                <td class="hs-c-dur" data-label="Длительность">58:54</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024836">EU0024836</a></td>
+                                <td class="hs-c-date">27.12.26 02:20<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024836" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2523
+Сила: 0%
+выше было 22197 из 22814 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><circle class="aa-gauge__dot" cx="4" cy="20" r="2.6"/></svg><span class="aa-lobby__num">2523</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024833" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/pangolier" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/pangolier.webp" alt="Pangolier" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/376539372" title="OiSus">OiSus</a></div>
+                            <div class="hs-win__name">Pangolier</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/riki_backstab_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/riki_backstab.webp" alt="Backstab" title="Backstab" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ursa_enrage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ursa_enrage.webp" alt="Enrage" title="Enrage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/muerta_pierce_the_veil" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/muerta_pierce_the_veil.webp" alt="Pierce the Veil" title="Pierce the Veil" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/pangolier_heartpiercer_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/pangolier_heartpiercer.webp" alt="Heartpiercer" title="Heartpiercer" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/skeleton_king_reincarnation" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/skeleton_king_reincarnation.webp" alt="Reincarnation" title="Reincarnation" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/doom_bringer_doom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/doom_bringer_doom.webp" alt="Doom" title="Doom" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_bfury_3.webp" alt="Battle Fury III" title="Battle Fury III" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_crest.webp" alt="Monkey Crest" title="Monkey Crest" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_abyssal_blade.webp" alt="Abyssal Blade" title="Abyssal Blade" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">17/4</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+99</span></td>
+                                <td class="hs-c-wave" data-label="Волна">71</td>
+                                <td class="hs-c-dur" data-label="Длительность">71:32</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024833">EU0024833</a></td>
+                                <td class="hs-c-date">27.12.26 02:18<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024833" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv6 aa-lobby--custom" title="Средний рейтинг лобби: 5897
+Сила: 99%
+выше было 1 из 22813 матчей сезона Season 4
+Кастомные настройки:
+  Баны героев 4
+  Баны способностей 4
+  Раунд потери Aegis 80
+  Раунд вызова крипов 70
+  Бонус брони за раунд 0.85
+  Бонус маг. сопр. за раунд 1.25"><svg class="aa-gauge aa-gauge--s6" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 35.99 19.5"/><circle class="aa-gauge__dot" cx="35.99" cy="19.5" r="2.6"/></svg><span class="aa-lobby__num">5897</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024819" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/lina" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/lina.webp" alt="Lina" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/250152333" title="supeR">supeR</a></div>
+                            <div class="hs-win__name">Lina</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/lina_laguna_blade_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/lina_laguna_blade.webp" alt="Laguna Blade" title="Laguna Blade" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/terrorblade_reflection_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/terrorblade_reflection.webp" alt="Reflection" title="Reflection" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/elder_titan_natural_order" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/elder_titan_natural_order.webp" alt="Natural Order" title="Natural Order" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/visage_gravekeepers_cloak_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/visage_gravekeepers_cloak.webp" alt="Gravekeeper&#039;s Cloak" title="Gravekeeper&#039;s Cloak" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/warlock_fatal_bonds_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/warlock_fatal_bonds.webp" alt="Fatal Bonds" title="Fatal Bonds" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/enigma_midnight_pulse_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/enigma_midnight_pulse.webp" alt="Midnight Pulse" title="Midnight Pulse" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/disruptor_static_storm_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/disruptor_static_storm.webp" alt="Static Storm" title="Static Storm" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_arcane_blink.webp" alt="Arcane Blink" title="Arcane Blink" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_gleipnir_magic_custom.webp" alt="Gleipnir" title="Gleipnir" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_wind_waker.webp" alt="Wind Waker" title="Wind Waker" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_aeon_disk_lua.webp" alt="Aeon Disk" title="Aeon Disk" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">21/10</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+74</span></td>
+                                <td class="hs-c-wave" data-label="Волна">120</td>
+                                <td class="hs-c-dur" data-label="Длительность">143:58</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024819">EU0024819</a></td>
+                                <td class="hs-c-date">27.12.26 02:18<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024819" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv1" title="Средний рейтинг лобби: 2902
+Сила: 7%
+выше было 17024 из 22812 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s1" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 4.39 16.51"/><circle class="aa-gauge__dot" cx="4.39" cy="16.51" r="2.6"/></svg><span class="aa-lobby__num">2902</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024829" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/winter_wyvern" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/winter_wyvern.webp" alt="Winter Wyvern" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/866930107" title="Ormario">Ormario</a></div>
+                            <div class="hs-win__name">Winter Wyvern</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/abaddon_borrowed_time_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/abaddon_borrowed_time.webp" alt="Borrowed Time" title="Borrowed Time" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/winter_wyvern_winters_curse" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/winter_wyvern_winters_curse.webp" alt="Winter&#039;s Curse" title="Winter&#039;s Curse" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/viper_poison_attack" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/viper_poison_attack.webp" alt="Poison Attack" title="Poison Attack" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/faceless_void_time_lock_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/faceless_void_time_lock.webp" alt="Time Lock" title="Time Lock" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/drow_ranger_frost_arrows" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/drow_ranger_frost_arrows.webp" alt="Frost Arrows" title="Frost Arrows" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_hellmask.webp" alt="Hellmask" title="Hellmask" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_monkey_king_bar.webp" alt="Monkey King Bar" title="Monkey King Bar" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_butterfly_2.webp" alt="Butterfly 2" title="Butterfly 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_torture_pipe_2_datadriven.webp" alt="Torture Pipe 2" title="Torture Pipe 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_black_king_bar.webp" alt="Black King Bar" title="Black King Bar" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">7/13</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+15</span></td>
+                                <td class="hs-c-wave" data-label="Волна">63</td>
+                                <td class="hs-c-dur" data-label="Длительность">67:33</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024829">EU0024829</a></td>
+                                <td class="hs-c-date">27.12.26 02:08<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024829" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv6 aa-lobby--custom" title="Средний рейтинг лобби: 5297
+Сила: 95%
+выше было 21 из 22811 матчей сезона Season 4
+Кастомные настройки:
+  Баны героев 4
+  Баны способностей 4
+  Раунд потери Aegis 80
+  Раунд вызова крипов 70
+  Бонус брони за раунд 0.85
+  Бонус маг. сопр. за раунд 1.25"><svg class="aa-gauge aa-gauge--s6" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 35.8 17.5"/><circle class="aa-gauge__dot" cx="35.8" cy="17.5" r="2.6"/></svg><span class="aa-lobby__num">5297</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024821" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/void_spirit" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/void_spirit.webp" alt="Void Spirit" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><span class="aa-ugroup aa-ugroup--custom aa-ugroup--sm" title="Свой значок" style="filter:drop-shadow(0px 0px 1px #ffffff) drop-shadow(0px 0px 2px #a855ff) drop-shadow(0px 0px 4px #7025ff) drop-shadow(0px 0px 2px #d000ff)"><img src="/images/user_icons/u871812405_5add2276.png" alt="" width="16" height="16" loading="lazy" decoding="async"></span><a href="/player/871812405" title="tv/KaeLTime">tv/KaeLTime</a></div>
+                            <div class="hs-win__name">Void Spirit</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/necrolyte_reapers_scythe" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/necrolyte_reapers_scythe.webp" alt="Reaper&#039;s Scythe" title="Reaper&#039;s Scythe" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/shadow_fiend_requiem_of_souls_lua" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/nevermore_requiem.webp" alt="Requiem of Souls" title="Requiem of Souls" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/life_stealer_rage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/life_stealer_rage.webp" alt="Rage" title="Rage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/huskar_life_break" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/huskar_life_break.webp" alt="Life Break" title="Life Break" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/skeleton_king_reincarnation" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/skeleton_king_reincarnation.webp" alt="Reincarnation" title="Reincarnation" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/tusk_snowball" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/tusk_snowball.webp" alt="Snowball" title="Snowball" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/undying_flesh_golem_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/undying_flesh_golem.webp" alt="Flesh Golem" title="Flesh Golem" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_sheepstick.webp" alt="Scythe of Vyse" title="Scythe of Vyse" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_aeon_disk_lua.webp" alt="Aeon Disk" title="Aeon Disk" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_refresher_custom.webp" alt="Refresher Orb" title="Refresher Orb" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">16/12</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+67</span></td>
+                                <td class="hs-c-wave" data-label="Волна">100</td>
+                                <td class="hs-c-dur" data-label="Длительность">112:14</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024821">EU0024821</a></td>
+                                <td class="hs-c-date">27.12.26 01:59<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024821" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv2" title="Средний рейтинг лобби: 3391
+Сила: 39%
+выше было 3926 из 22810 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s2" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 14.58 4.95"/><circle class="aa-gauge__dot" cx="14.58" cy="4.95" r="2.6"/></svg><span class="aa-lobby__num">3391</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024828" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/axe" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/axe.webp" alt="Axe" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/395660966" title="МЕЖДУ STROKers">МЕЖДУ STROKers</a></div>
+                            <div class="hs-win__name">Axe</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/axe_counter_helix" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_counter_helix.webp" alt="Counter Helix" title="Counter Helix" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/axe_culling_blade_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_culling_blade.webp" alt="Culling Blade" title="Culling Blade" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/axe_berserkers_call" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/axe_berserkers_call.webp" alt="Berserker&#039;s Call" title="Berserker&#039;s Call" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/abaddon_borrowed_time_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/abaddon_borrowed_time.webp" alt="Borrowed Time" title="Borrowed Time" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/venomancer_poison_nova_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/venomancer_poison_nova.webp" alt="Poison Nova" title="Poison Nova" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/bloodseeker_thirst" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/bloodseeker_thirst.webp" alt="Thirst" title="Thirst" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ursa_enrage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ursa_enrage.webp" alt="Enrage" title="Enrage" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/thumb/item_gleipnir_magic_custom.webp" alt="Gleipnir" title="Gleipnir" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_torture_pipe_2_datadriven.webp" alt="Torture Pipe 2" title="Torture Pipe 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_shivas_guard_2.webp" alt="Shivas Guard 2" title="Shivas Guard 2" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_blade_mail.webp" alt="Blade Mail" title="Blade Mail" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">18/5</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+54</span></td>
+                                <td class="hs-c-wave" data-label="Волна">81</td>
+                                <td class="hs-c-dur" data-label="Длительность">69:41</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль не активирована" role="img" aria-label="Дуэль не активирована"><span class="hs-dim">-</span></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024828">EU0024828</a></td>
+                                <td class="hs-c-date">27.12.26 01:59<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024828" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                    <tr class="hs-row">
+                                <td class="hs-c-lobby"><span class="aa-lobby-cell aa-lobby aa-lobby--lv3" title="Средний рейтинг лобби: 3617
+Сила: 54%
+выше было 1634 из 22809 матчей сезона Season 4
+Кастомные настройки: нет"><svg class="aa-gauge aa-gauge--s3" viewBox="0 0 40 22" aria-hidden="true"><path class="aa-gauge__track" d="M4 20 A16 16 0 0 1 36 20"/><path class="aa-gauge__fill" d="M4 20 A16 16 0 0 1 22.01 4.13"/><circle class="aa-gauge__dot" cx="22.01" cy="4.13" r="2.6"/></svg><span class="aa-lobby__num">3617</span></span></td>
+                                <td class="hs-c-win is-left">
+                                        <a class="aa-player__match-link" href="/match/981000024824" tabindex="-1" aria-hidden="true"></a>
+                    <div class="hs-win">
+                                                <a href="/wiki/hero/rattletrap" class="aa-icon-link" style="display:contents"><img class="hs-win__hero" src="/images/heroes/webp/rattletrap.webp" alt="Clockwerk" width="80" height="47" loading="lazy" decoding="async"></a>                                                <div class="hs-win__text">
+                            <div class="hs-win__nick"><a href="/player/185226975" title="Golodniy">Golodniy</a></div>
+                            <div class="hs-win__name">Clockwerk</div>                                                    </div>
+                    </div>
+                </td>
+                                <td class="hs-c-ab is-left"><div class="hs-icons"><a href="/spell/ability_mirana_starfall" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/mirana_starfall.webp" alt="Mirana Starfall" title="Mirana Starfall" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/slark_shadow_dance_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/slark_shadow_dance.webp" alt="Shadow Dance" title="Shadow Dance" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/ursa_enrage" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/ursa_enrage.webp" alt="Enrage" title="Enrage" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/abaddon_borrowed_time_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/abaddon_borrowed_time.webp" alt="Borrowed Time" title="Borrowed Time" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/obsidian_destroyer_arcane_orb" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/obsidian_destroyer_arcane_orb.webp" alt="Arcane Orb" title="Arcane Orb" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/rattletrap_battery_assault_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/rattletrap_battery_assault.webp" alt="Battery Assault" title="Battery Assault" width="32" height="32" loading="lazy" decoding="async"></a><a href="/spell/nyx_assassin_spiked_carapace_custom" class="aa-icon-link" style="display:contents"><img class="hs-ab" src="/images/abilities/thumb/nyx_assassin_spiked_carapace.webp" alt="Spiked Carapace" title="Spiked Carapace" width="32" height="32" loading="lazy" decoding="async"></a></div></td>
+                                <td class="hs-c-items is-left"><div class="hs-icons"><img class="hs-item" src="/images/items/item_octarine_mail_custom.png" alt="Octarine Mail" title="Octarine Mail" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodthorn.webp" alt="Bloodthorn" title="Bloodthorn" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_kaya_3_lua.webp" alt="Force of Star" title="Force of Star" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_refresher_custom.webp" alt="Refresher Orb" title="Refresher Orb" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_sphere.webp" alt="Linken&#039;s Sphere" title="Linken&#039;s Sphere" width="40" height="29" loading="lazy" decoding="async"><img class="hs-item" src="/images/items/thumb/item_bloodstone_2.webp" alt="Bloodstone II" title="Bloodstone II" width="40" height="29" loading="lazy" decoding="async"></div></td>
+                                <td class="hs-c-kd" data-label="K/D">23/1</td>
+                                <td class="hs-c-rate"><span class="aa-player__match-rating aa-player__match-rating--up">+14</span></td>
+                                <td class="hs-c-wave" data-label="Волна">76</td>
+                                <td class="hs-c-dur" data-label="Длительность">72:47</td>
+                                <td class="hs-c-duel" data-label="Дуэль"><span class="hs-duel" title="Дуэль активирована" role="img" aria-label="Дуэль активирована"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v3.5L9.5 18M4 4v3.5L14.5 18M6 14.5 9.5 18M4.5 20l3-3.5M18 14.5 14.5 18M19.5 20l-3-3.5M4 4h3.5L12 8.5M20 4h-3.5L12 8.5"/></svg></span></td>
+                                <td class="hs-c-id"><a href="/match/981000024824">EU0024824</a></td>
+                                <td class="hs-c-date">27.12.26 01:34<small>4 дн назад</small></td>
+                                <td class="hs-c-open"><button type="button" class="aa-player__match-toggle match-details-toggle" data-match="981000024824" aria-expanded="false" aria-label="Показать детали"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></td>
+            </tr>
+                </tbody>
+    </table>
+            </div>
+
+                                <nav class="aa-pagination" aria-label="Пагинация">
+                                                                                <a class="history-page-link" href="/history" data-page="1">1</a>
+                                                                                                    <span class="aa-pagination__gap" aria-hidden="true">…</span>
+                                                                <a class="history-page-link" href="/history/p53" data-page="53">53</a>
+                                                                                                                        <a class="history-page-link" href="/history/p54" data-page="54">54</a>
+                                                                                                                        <span class="aa-pagination__current" aria-current="page">55</span>
+                                                                                                                        <a class="history-page-link" href="/history/p56" data-page="56">56</a>
+                                                                                                                        <a class="history-page-link" href="/history/p57" data-page="57">57</a>
+                                                                                                    <span class="aa-pagination__gap" aria-hidden="true">…</span>
+                                                                <a class="history-page-link" href="/history/p1196" data-page="1196">1196</a>
+                                                                    </nav>
+                </div>
+</div>
+</div>
+
+<script>
+// Таблица истории: раскрытие строки. Фильтры, сортировка и страницы: js/history_search.js. tab_switcher.js исполняет этот
+// скрипт повторно при каждой подгрузке вкладки, поэтому обработчики вешаются один раз.
+(function() {
+    if (window.aaHistoryBound) return;
+    window.aaHistoryBound = true;
+
+    // Раскрытие: баны и настройки одного матча приходят по первому клику.
+    const detailsUrl = "/api/history_details.php?match_id=";
+    const text = {"wait":"Загрузка...","fail":"Не удалось загрузить. Попробуйте ещё раз.","items":"Предметы"};
+
+    function note(box, message) {
+        const p = document.createElement('p');
+        p.className = 'hs-note';
+        p.textContent = message;
+        box.replaceChildren(p);
+    }
+
+    function load(button, box) {
+        box.dataset.state = 'wait';
+        note(box, text.wait);
+        fetch(detailsUrl + encodeURIComponent(button.dataset.match), { credentials: 'same-origin' })
+            .then(function(r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then(function(html) { box.innerHTML = html; box.dataset.state = 'done'; })
+            .catch(function() { note(box, text.fail); box.dataset.state = 'fail'; });
+    }
+
+    document.addEventListener('click', function(e) {
+        const button = e.target.closest('.hs-tbl .match-details-toggle');
+        if (!button) return;
+        const row = button.closest('tr');
+        let more = row.nextElementSibling;
+        if (!more || !more.classList.contains('hs-more')) {
+            more = document.createElement('tr');
+            more.className = 'hs-more';
+            more.hidden = true;
+            const cell = more.insertCell();
+            cell.colSpan = row.cells.length;
+            // Там, где колонка предметов не помещается, предметы показывает раскрытие.
+            const items = row.querySelector('.hs-c-items .hs-icons');
+            if (items) {
+                const sec = document.createElement('div');
+                sec.className = 'hs-sec hs-sec--items';
+                const title = document.createElement('div');
+                title.className = 'hs-sec__title';
+                title.textContent = text.items;
+                sec.append(title, items.cloneNode(true));
+                cell.append(sec);
+            }
+            const box = document.createElement('div');
+            box.className = 'hs-more__box';
+            cell.append(box);
+            row.after(more);
+        }
+        const open = more.hidden;
+        more.hidden = !open;
+        row.dataset.open = open ? 'true' : 'false';
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        const box = more.querySelector('.hs-more__box');
+        if (open && box.dataset.state !== 'done' && box.dataset.state !== 'wait') load(button, box);
+    });
+})();
+</script>
+<script src="/js/history_search.js?v=1798519362"></script>
+                            </div>
+
+            <div id="tab-stats" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+
+            <div id="tab-cabinet" class="tab-pane ">
+                            </div>
+
+                        <div id="tab-training" class="tab-pane ">
+                            </div>
+
+
+            <div id="tab-donate" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+<div id="tab-tier_sss" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-news" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-news_detail" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+            
+            
+
+            <div id="tab-spells" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-live" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <!-- /play — поиск игры. Доступ — play_access_allowed() выше (администрация
+                 плюс группы доступа), поэтому панель рендерится лишь на своей вкладке,
+                 как у /admin. -->
+            <div id="tab-play" class="tab-pane ">
+                            </div>
+
+            <!-- /play-test — новый /play (v3) на обкатке: тот же контроллер и бэкенд,
+                 другие шаблон/скрипты/стили. Только админам ($adminOnlyTabs). -->
+            <div id="tab-play_test" class="tab-pane ">
+                            </div>
+
+            <div id="tab-streams" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-match" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-player" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-dao" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-profile" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-admin" class="tab-pane ">
+                            </div>
+
+            <div id="tab-wiki" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <!-- Hidden /partners page — password-gated partner media kit, not in nav -->
+            <div id="tab-partners" class="tab-pane ">
+                            </div>
+
+            <!-- Hidden /tournaments page — not in nav, URL-only access -->
+            <div id="tab-tournaments" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <!-- Static legal / contact pages — only ever reached via footer links -->
+            <div id="tab-privacy" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-terms" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <!-- /status — статус игровых серверов. Страница ПУБЛИЧНАЯ: ни в
+                 $adminOnlyTabs, ни в $lockedTabs её нет, $currentUser не нужен.
+                 Гость видит всё, замер связи идёт у него в браузере. -->
+            <div id="tab-status" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+            <div id="tab-support" class="tab-pane ">
+                                    <div class="tab-content-placeholder">Загрузка...</div>
+                            </div>
+
+        </div><!-- /.tab-content -->
+    </div><!-- /.container -->
+    </main>
+
+    <footer class="aa-footer" role="contentinfo">
+    <div class="aa-footer__inner">
+        <div class="aa-footer__legal">
+            <div>Ancient Arena Statistics &middot; 2026</div>
+            <div>Все игровые материалы принадлежат их правообладателям</div>
+        </div>
+        <!-- Center column: legal / contact links. CSS for `.aa-footer__links`
+             lives in css/pages/legal.css (loaded with the static pages it
+             targets, and reused here in the footer of every page). The link
+             styles are scoped so they don't leak elsewhere. -->
+        <nav class="aa-footer__links" aria-label="Информация о сайте">
+            <a href="/privacy">Политика конфиденциальности</a>
+            <a href="/terms">Пользовательское соглашение</a>
+            <a href="/terms#refund">Возврат средств</a>
+            <a href="/support">Поддержка</a>
+        </nav>
+        <div class="aa-footer__payments">
+            <a class="aa-footer__freekassa" href="https://freekassa.net" target="_blank" rel="noopener noreferrer">
+                <img src="https://cdn.freekassa.net/banners/small-dark-1.png" alt="FreeKassa" title="Прием платежей на сайте для физических лиц и т.д." loading="lazy">
+            </a>
+        </div>
+    </div>
+</footer>
+</div><!-- /.aa-shell -->
+
+<!-- DEBUG: Server timing (show with ?debug in URL) -->
+
+    <!-- Legacy JS (still load — will be migrated page-by-page) -->
+    <script src="/js/global_tooltips.js?v=1786401103"></script>
+    <script src="/js/tab_switcher.js?v=1798521385"></script>
+    <script src="/js/universal_filter.js?v=1788310091"></script>
+    <script src="/js/auth.js?v=1786401102"></script>
+    <!-- Локальное время и «сколько назад» для меток <time class="aa-when"> -->
+    <script src="/js/when.js?v=1788801010" defer></script>
+    <!-- Переход по строке таблицы с поддержкой Ctrl/средней кнопки -->
+    <script src="/js/rowlink.js?v=1788869820" defer></script>
+    <!-- Разблокировка блоков профиля по боевому пропуску -->
+    <script src="/js/player_bp.js?v=1788927710" defer></script>
+    <!-- Строка идущего матча и метка боевого пропуска в профиле -->
+    <script src="/js/player_live.js?v=1798523035" defer></script>
+    <!-- Поиск игрока по нику (поле — templates/partials/player_search.php) -->
+    <!-- Меню, язык и поиск в шапке, полоса прокрутки списка на /live -->
+    <script src="/js/topbar.js?v=1798517395" defer></script>
+    <script src="/js/player_search.js?v=1796798153" defer></script>
+
+    <!-- Redesign bundle: Alpine + design system -->
+                <script type="module" src="/public_build/assets/app-BmO01zUE.js"></script>
+    
+</body>
+</html>

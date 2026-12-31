@@ -1,0 +1,18 @@
+Ancient Arena AI 0.6.1 LIVE
+===========================
+
+- Added parallel OCR for six targeted HUD text crops to reduce scan latency.
+- On the supplied 1920x1080 screenshot, both heroes and profile ratings are read correctly:
+  Undying (2720) and Centaur Warrunner (1861). Levels and gold are read as 2/862 and 2/806.
+- The benchmark OCR time on the development environment decreased from about 9.9 s
+  serial to 6.4 s parallel on the same screenshot. This is not a Windows performance guarantee.
+- Betting screen detector checks both green confirmation buttons; it returned true
+  on the supplied screenshot. It does not click or interact with the game.
+- Ability and item icons are saved to per-player contact sheets; names of standard
+  Dota 2 icons are not yet reliably resolved.
+- No winner probability or betting recommendation is fabricated.
+
+Verification:
+- python -m compileall -q .: passed.
+- python -m unittest discover -s tests -v: 10 tests passed.
+- Windows-native execution and detector false-positive rate are not yet independently verified.

@@ -1,0 +1,40 @@
+{
+  "source": "odota/dotaconstants",
+  "source_branch": "master",
+  "updated_utc": "2026-12-31T12:38:40Z",
+  "files": {
+    "abilities.json": {
+      "sha256": "8800ca313d86f0de4d6dc5d3246a71bc18f238c9c69438db385109c1d4de47b5",
+      "bytes": 2036742,
+      "url": "https://raw.githubusercontent.com/odota/dotaconstants/master/build/abilities.json"
+    },
+    "ability_ids.json": {
+      "sha256": "12375c6c61caa0671381eea0f797b980191a25ff9142c2ba12497ca018b41374",
+      "bytes": 138681,
+      "url": "https://raw.githubusercontent.com/odota/dotaconstants/master/build/ability_ids.json"
+    },
+    "items.json": {
+      "sha256": "5fb7acb11c25d907963742ffa8509b33930da8a2cd77ded35b4a5053383f9946",
+      "bytes": 499657,
+      "url": "https://raw.githubusercontent.com/odota/dotaconstants/master/build/items.json"
+    },
+    "item_ids.json": {
+      "sha256": "66d5f7f954ada2b10dd6dfd48f91de33e632c1ccd2db2ffdbc398bf4263412d6",
+      "bytes": 16923,
+      "url": "https://raw.githubusercontent.com/odota/dotaconstants/master/build/item_ids.json"
+    },
+    "heroes.json": {
+      "sha256": "451402e4546b87f25e29f9262a3022435392add7b34e219c01facc7771865ce6",
+      "bytes": 129602,
+      "url": "https://raw.githubusercontent.com/odota/dotaconstants/master/build/heroes.json"
+    }
+  },
+  "counts": {
+    "abilities": 3190,
+    "ability_ids_raw": 3230,
+    "ability_ids_normalized": 4118,
+    "items": 522,
+    "item_ids": 622,
+    "heroes": 128
+  }
+}

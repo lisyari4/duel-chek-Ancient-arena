@@ -1,0 +1,13 @@
+Ancient Arena AI 0.4.0
+
+Added:
+- Desktop GUI for Windows using Tkinter (no third-party packages required for normal use).
+- Betting calculator following rounds.lua flow: seed pool, viewer bets, sequential free bets,
+  floor rounding, winner-side share and the 50% current-gold bet cap.
+- Searchable local database for abilities, items, creeps/units, heroes and wave data.
+- Russian setup and user guide.
+
+Important limitations:
+- Duel probability is not predicted by this version.
+- Automatic reading of the game screen and icon recognition are not implemented.
+- Source archive build 1a5b3bb is not verified against the current official live Season 4 build.

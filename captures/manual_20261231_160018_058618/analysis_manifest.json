@@ -1,0 +1,597 @@
+{
+  "source_layout": "duel_info.xml / duel_info.css, source build 1a5b3bb",
+  "screenshot_size": [
+    1920,
+    1080
+  ],
+  "players": [
+    {
+      "side": "A",
+      "hero_id": null,
+      "hero_name": null,
+      "rating": null,
+      "hero_level": null,
+      "gold": null,
+      "ability_slots": [
+        {
+          "kind": "ability",
+          "slot_id": "0",
+          "occupied": false,
+          "path": null,
+          "variance": 154.88042579914585,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "1",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_1.png",
+          "variance": 2305.0032213140325,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "2",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_2.png",
+          "variance": 1934.951620093194,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "3",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_3.png",
+          "variance": 1952.8159360682969,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "4",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_4.png",
+          "variance": 2149.0465886609704,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "5",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_5.png",
+          "variance": 1510.4166346704521,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "6",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_6.png",
+          "variance": 2638.8199301723275,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "7",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\ability_7.png",
+          "variance": 2883.523265045811,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "8",
+          "occupied": false,
+          "path": null,
+          "variance": 154.38703762754807,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "9",
+          "occupied": false,
+          "path": null,
+          "variance": 688.9602362947734,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "10",
+          "occupied": false,
+          "path": null,
+          "variance": 246.5026291128643,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "11",
+          "occupied": false,
+          "path": null,
+          "variance": 161.2397959183685,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "12",
+          "occupied": false,
+          "path": null,
+          "variance": 161.2397959183685,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "13",
+          "occupied": false,
+          "path": null,
+          "variance": 338.812213660978,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "14",
+          "occupied": false,
+          "path": null,
+          "variance": 701.5322375442516,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "15",
+          "occupied": false,
+          "path": null,
+          "variance": 1043.7496811224487,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        }
+      ],
+      "item_slots": [
+        {
+          "kind": "item",
+          "slot_id": "0",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "1",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "2",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "3",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "4",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "5",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "6",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "7",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "8",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        }
+      ],
+      "innate": {
+        "kind": "innate",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "neutral_item": {
+        "kind": "neutral",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "smoke_item": {
+        "kind": "smoke",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "card_crop_path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\card.png",
+      "contact_sheet_path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_A\\player_A_icons_contact_sheet.png"
+    },
+    {
+      "side": "B",
+      "hero_id": null,
+      "hero_name": null,
+      "rating": null,
+      "hero_level": 6,
+      "gold": null,
+      "ability_slots": [
+        {
+          "kind": "ability",
+          "slot_id": "0",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_0.png",
+          "variance": 1556.9638155325376,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "1",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_1.png",
+          "variance": 1927.6671113599248,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "2",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_2.png",
+          "variance": 2024.050232975869,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "3",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_3.png",
+          "variance": 2122.7904974489625,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "4",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_4.png",
+          "variance": 1733.8172571323755,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "5",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_5.png",
+          "variance": 1918.482116826418,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "6",
+          "occupied": false,
+          "path": null,
+          "variance": 1371.4767528503617,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "7",
+          "occupied": false,
+          "path": null,
+          "variance": 826.2258433985995,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "8",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_8.png",
+          "variance": 2089.431849684986,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "9",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_9.png",
+          "variance": 2777.054638692133,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "10",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_10.png",
+          "variance": 2881.6274713010894,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "11",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_11.png",
+          "variance": 2932.2816469699333,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "12",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_12.png",
+          "variance": 2364.1174884813804,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "13",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_13.png",
+          "variance": 2808.4277839962433,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "14",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_14.png",
+          "variance": 1854.9431600766159,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "ability",
+          "slot_id": "15",
+          "occupied": true,
+          "path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\ability_15.png",
+          "variance": 1465.7066261452912,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        }
+      ],
+      "item_slots": [
+        {
+          "kind": "item",
+          "slot_id": "0",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "1",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "2",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "3",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "4",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "5",
+          "occupied": false,
+          "path": null,
+          "variance": 0.0,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "6",
+          "occupied": false,
+          "path": null,
+          "variance": 725.8159239969124,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "7",
+          "occupied": false,
+          "path": null,
+          "variance": 1209.6258559992302,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        },
+        {
+          "kind": "item",
+          "slot_id": "8",
+          "occupied": false,
+          "path": null,
+          "variance": 1397.8597608024668,
+          "saturation_ratio": 0.0,
+          "matched_name": null,
+          "match_confidence": null
+        }
+      ],
+      "innate": {
+        "kind": "innate",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "neutral_item": {
+        "kind": "neutral",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "smoke_item": {
+        "kind": "smoke",
+        "slot_id": "0",
+        "occupied": false,
+        "path": null,
+        "variance": 0.0,
+        "saturation_ratio": 0.0,
+        "matched_name": null,
+        "match_confidence": null
+      },
+      "card_crop_path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\card.png",
+      "contact_sheet_path": "C:\\Users\\ilixm\\Desktop\\Ancient_Arena_AI_0.9.1\\captures\\manual_20261231_160018_058618\\player_B\\player_B_icons_contact_sheet.png"
+    }
+  ]
+}
